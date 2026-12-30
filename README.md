@@ -19,11 +19,15 @@ orders are delivered and no real payments are taken.
 - A plant tag on every plant showing light, watering and whether it is safe for pets.
 - Cart kept in the browser. It holds only item numbers and quantities, and the server supplies every price and total.
 - Accounts with hashed passwords and a sign-in cookie that scripts cannot read.
+- Five wrong passwords for one email from one internet address block that address for that email for 15 minutes. The owner can still sign in from anywhere else.
 - Checkout for Karachi addresses, with separate boxes for area, flat, building, street and landmark, and cash on delivery or a test payment that can succeed or fail. No card details are asked for.
 - Clear messages under each box in the forms, and a button to show or hide the password. The server checks everything again.
 - Orders and stock are saved together in one database transaction, so two people cannot buy the last item and a double click makes one order.
 - Customers see only their own orders and each order's status.
 - Admin area: add, edit and hide products, upload photos, change stock, and move orders through placed, shipped, delivered or cancelled. Cancelling puts the stock back. The role is checked on the server every time.
+- Contact, delivery, returns and privacy pages, including what to do when a plant arrives damaged and how to ask for your data to be deleted.
+- **SEO:** a unique title and description for every page, `/sitemap.xml`, and product data (JSON-LD) with prices in PKR and stock for every size.
+- **Google Analytics 4:** `view_item`, `add_to_cart`, `begin_checkout` and `purchase`. A purchase is sent once per order. Names, emails, phone numbers and addresses are never sent, and only the live site sends anything.
 - **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil. Orders remember which items came from a suggestion, and the admin sees what share of orders included one.
 
 ## Set up on your own computer
@@ -37,6 +41,15 @@ You need Node.js 20.9 or newer and a free [Neon](https://neon.com) Postgres data
 5. Start the site: `npm run dev`, then open http://localhost:3000
 
 Open `/api/health` to check that the site can reach the database.
+
+## Where things are
+
+- `src/app`: one folder for each page
+- `src/components`: the parts pages are made of, such as product cards and forms
+- `src/lib`: the rules, such as totals, stock, sign in, suggestions and analytics
+- `src/actions`: what the server does when a form is sent
+- `db`: the tables and the starting catalogue
+- `scripts`: the two setup commands above
 
 ## Libraries used
 
