@@ -1,54 +1,77 @@
 @import "tailwindcss";
 
-/* Flat enamel paint colours from roadside nursery signboards. */
 @theme {
-  --color-board: #0b5a37;
-  --color-paint: #ffc814;
-  --color-geru: #b23a1e;
-  --color-geru-dark: #8f2712;
-  --color-enamel: #174a94;
-  --color-ink: #13231a;
+  --color-forest: #14291e; /* hero, footer and main buttons */
+  --color-paper: #f6f7f4; /* page background */
+  --color-tile: #e9ece6; /* the tile behind every product */
+  --color-ink: #151d18; /* text */
+  --color-soft: #58645c; /* quieter text */
+  --color-leaf: #2b6a47; /* links and small icons */
+  --color-error: #a5341c;
   --color-wall: #ffffff;
 
-  --font-sign: var(--font-lalezar);
-  --font-body: var(--font-mukta);
+  --font-sans: var(--font-schibsted), sans-serif;
+
+  /* Old names, still used by the pages that are not redesigned yet. */
+  --color-board: #14291e;
+  --color-paint: #dde4da;
+  --color-geru: #a5341c;
+  --color-geru-dark: #a5341c;
+  --color-enamel: #14291e;
+  --font-sign: var(--font-schibsted), sans-serif;
 }
 
 body {
-  background: var(--color-wall);
+  background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-body), sans-serif;
 }
 
-/* The thin painted line that runs just inside the edge of a signboard. */
-.pinstripe {
-  outline: 2px solid currentColor;
-  outline-offset: -10px;
+/* Big, heavy and tight. Used for every headline. */
+.headline,
+.font-sign {
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-wrap: balance;
 }
 
-/* Solid drop shade behind letters, as sign painters do it. */
-.painted-letters {
-  text-shadow: 3px 3px 0 var(--letter-shade);
+/* On the home page the header sits on top of the dark opening section. */
+body:has(.hero) .site-header {
+  background: transparent;
 }
 
-/* A nursery tag: pointed at the left end, with a hole for the string. */
-.plant-tag {
-  position: relative;
-  clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 1.25rem 100%, 0 50%);
+/* On phones the Add to cart bar covers the bottom, so the footer needs room. */
+@media (max-width: 767px) {
+  body:has(.buy-bar) footer {
+    padding-bottom: 6rem;
+  }
 }
 
-.plant-tag::before {
-  content: "";
-  position: absolute;
-  top: calc(50% - 0.3rem);
-  left: 0.9rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--color-wall);
+.fade-in {
+  animation: fade-in 0.9s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-enamel);
+  outline: 2px solid var(--color-leaf);
   outline-offset: 3px;
+}
+
+.hero :focus-visible,
+.site-header :focus-visible,
+footer :focus-visible {
+  outline-color: var(--color-wall);
+}
+
+/* For people who turned animation off on their phone or computer. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

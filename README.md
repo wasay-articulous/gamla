@@ -45,7 +45,7 @@ Open `/api/health` to check that the site can reach the database.
 - [bcryptjs](https://www.npmjs.com/package/bcryptjs): hashes passwords
 - [sharp](https://sharp.pixelplumbing.com): resizes photos uploaded by the admin
 - [@vercel/functions](https://vercel.com/docs/functions): closes idle database connections on Vercel
-- Lalezar and Mukta fonts from Google Fonts
+- Schibsted Grotesk font from Google Fonts
 
 The project started from the official `create-next-app` template.
 
