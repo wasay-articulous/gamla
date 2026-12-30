@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Flat enamel paint colours from roadside nursery signboards. */
+@theme {
+  --color-board: #0b5a37;
+  --color-paint: #ffc814;
+  --color-geru: #b23a1e;
+  --color-enamel: #174a94;
+  --color-ink: #13231a;
+  --color-wall: #ffffff;
+
+  --font-sign: var(--font-lalezar);
+  --font-body: var(--font-mukta);
+}
+
+body {
+  background: var(--color-wall);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+/* The thin painted line that runs just inside the edge of a signboard. */
+.pinstripe {
+  outline: 2px solid currentColor;
+  outline-offset: -10px;
+}
+
+/* Solid drop shade behind letters, as sign painters do it. */
+.painted-letters {
+  text-shadow: 3px 3px 0 var(--letter-shade);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-enamel);
+  outline-offset: 3px;
+}
