@@ -18,7 +18,8 @@ export default function PrivacyPage() {
       <Section title="Please use invented details">
         <p>
           This is a demo store, so you do not need to give your real name, phone number or address. We
-          never ask for card details.
+          never ask for card details. If you write to us, use an email you can open, so that we can
+          answer.
         </p>
       </Section>
       <Section title="What we keep">
@@ -32,12 +33,21 @@ export default function PrivacyPage() {
             for the delivery.
           </li>
           <li>
+            <strong>Your messages:</strong> the email, order number and message you send on the Contact
+            page. We use them only to answer you.
+          </li>
+          <li>
             <strong>Signing in:</strong> one cookie that keeps you signed in for up to 7 days.
           </li>
           <li>
             <strong>Wrong passwords:</strong> the email that was typed and the internet address (IP) it
             came from. They stop people from guessing passwords. They count for 15 minutes, and are
             deleted the next time anyone signs in after that.
+          </li>
+          <li>
+            <strong>How many messages you send:</strong> the internet address (IP) they came from and
+            the number sent. This stops spam. It counts for one hour, and is deleted the next time
+            anyone writes to us after that.
           </li>
         </ul>
       </Section>
@@ -54,8 +64,8 @@ export default function PrivacyPage() {
           Google also sees your type of device and roughly where you are.
         </p>
         <p>
-          We never send your name, email, phone number or address to Google Analytics. If you block it in
-          your browser, the shop still works.
+          We never send your name, email, phone number, address or messages to Google Analytics. If you
+          block it in your browser, the shop still works.
         </p>
       </Section>
       <Section title="Who can see your data">
@@ -70,11 +80,14 @@ export default function PrivacyPage() {
             <Link href="/contact" className="text-link">
               Write to us
             </Link>{" "}
-            and say that you want your data deleted. Give one order number, or the day you signed up if
-            you have not ordered. Do not write your email or address, because the message is public.
+            and say that you want your data deleted. Use the email of your account, or the one you
+            wrote to us with before.
           </li>
-          <li>To check that the account is yours, we ask you what was in your last order.</li>
-          <li>We delete your account and all your orders within 7 days, and tell you when it is done.</li>
+          <li>We write to that email first, to check that the request really came from you.</li>
+          <li>
+            We delete your account, your orders and your messages within 7 days, and tell you when it is
+            done.
+          </li>
         </ul>
         <p>You can also ask to see what we keep about you, or to have a mistake corrected.</p>
       </Section>

@@ -18,13 +18,14 @@ export default function ReturnsPage() {
     >
       <Section title="Plants that arrive damaged">
         <ul>
-          <li>Take a photo of the plant on the day it arrives.</li>
+          <li>Take a photo of the plant on the day it arrives, and keep it.</li>
           <li>
             <Link href="/contact" className="text-link">
               Write to us
             </Link>{" "}
-            within 48 hours with the photo and your order number.
+            within 48 hours with your order number, and say what is wrong.
           </li>
+          <li>We answer by email and ask you for the photo there.</li>
           <li>We bring a new plant for free, or return the full price and the delivery charge.</li>
           <li>You can keep the damaged plant. It may still recover.</li>
         </ul>
@@ -35,12 +36,18 @@ export default function ReturnsPage() {
         </p>
       </Section>
       <Section title="If we send the wrong thing">
-        <p>Tell us within 48 hours. We bring the right item and take the wrong one back for free.</p>
+        <p>
+          <Link href="/contact" className="text-link">
+            Tell us
+          </Link>{" "}
+          within 48 hours. We bring the right item and take the wrong one back for free.
+        </p>
       </Section>
       <Section title="If you change your mind">
         <ul>
           <li>
-            <strong>Before it is shipped:</strong> write to us and we cancel the order. It costs nothing.
+            <strong>Before it is shipped:</strong> write to us with the order number and we cancel it. It
+            costs nothing.
           </li>
           <li>
             <strong>Healthy plants:</strong> we cannot take them back after delivery, because a second
