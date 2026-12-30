@@ -1,18 +1,18 @@
 "use client";
 
 import type { CartLine } from "./cart-lines";
-import type { Details } from "./checkout";
+import type { Typed } from "./checks";
 
-// The address is remembered only in this tab, for the step between the checkout
+// What they typed is remembered only in this tab, for the step between the checkout
 // and the test payment page. The user ID keeps two people on one computer apart.
-const detailsName = (userId: number) => `gamla-details-${userId}`;
+const deliveryName = (userId: number) => `gamla-delivery-${userId}`;
 
-export function saveDetails(userId: number, details: Details) {
-  sessionStorage.setItem(detailsName(userId), JSON.stringify(details));
+export function saveDelivery(userId: number, delivery: Typed) {
+  sessionStorage.setItem(deliveryName(userId), JSON.stringify(delivery));
 }
 
-export function readDetails(userId: number): Details | null {
-  return JSON.parse(sessionStorage.getItem(detailsName(userId)) ?? "null");
+export function readSavedDelivery(userId: number): Record<string, string> | null {
+  return JSON.parse(sessionStorage.getItem(deliveryName(userId)) ?? "null");
 }
 
 // One key for each checkout. The same cart gives the same key, so pressing the
@@ -28,6 +28,6 @@ export function getCheckoutKey(lines: CartLine[]): string {
 }
 
 export function clearCheckout(userId: number) {
-  sessionStorage.removeItem(detailsName(userId));
+  sessionStorage.removeItem(deliveryName(userId));
   localStorage.removeItem("gamla-checkout");
 }

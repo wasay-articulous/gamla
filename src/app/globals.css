@@ -11,14 +11,6 @@
   --color-wall: #ffffff;
 
   --font-sans: var(--font-schibsted), sans-serif;
-
-  /* Old names, still used by the pages that are not redesigned yet. */
-  --color-board: #14291e;
-  --color-paint: #dde4da;
-  --color-geru: #a5341c;
-  --color-geru-dark: #a5341c;
-  --color-enamel: #14291e;
-  --font-sign: var(--font-schibsted), sans-serif;
 }
 
 body {
@@ -27,17 +19,58 @@ body {
 }
 
 /* Big, heavy and tight. Used for every headline. */
-.headline,
-.font-sign {
+.headline {
   font-weight: 850;
   letter-spacing: -0.045em;
   line-height: 0.92;
   text-wrap: balance;
 }
 
+/* Looks that repeat on many pages. */
+@utility page {
+  @apply mx-auto w-full max-w-7xl px-5 pt-10 pb-24 sm:px-8 sm:pt-16 sm:pb-40;
+}
+
+@utility button {
+  @apply inline-block cursor-pointer rounded-full bg-forest px-8 py-4 text-center font-semibold text-wall transition-colors hover:bg-leaf disabled:cursor-wait disabled:bg-soft;
+}
+
+@utility button-light {
+  @apply inline-block cursor-pointer rounded-full bg-tile px-5 py-2.5 text-center font-semibold transition-colors hover:bg-forest hover:text-wall disabled:cursor-wait disabled:text-soft;
+}
+
+/* A text box or list. Its line turns red while there is a message under it. */
+@utility box {
+  @apply block w-full rounded-xl border border-ink/50 bg-wall px-4 text-base aria-invalid:border-error;
+}
+
+@utility alert {
+  @apply rounded-xl bg-error/10 px-4 py-3 font-medium text-error;
+}
+
+@utility text-link {
+  @apply font-semibold underline underline-offset-4 hover:text-leaf;
+}
+
 /* On the home page the header sits on top of the dark opening section. */
 body:has(.hero) .site-header {
   background: transparent;
+}
+
+/* On wider screens the hero plant sits at the end of the headline and just covers
+   its last letter. Both sizes follow the window, so it also works in a wide but
+   short one. The whole plant stays inside the window. */
+@media (min-width: 768px) {
+  .hero {
+    --headline: min(13.6vw, 24svh, 100svh - 20rem, 11.75rem);
+  }
+  .hero-plant {
+    height: 90svh;
+    /* The headline is about 5.6 times as wide as its text size, and the plant
+       (36svh wide) starts a little before that. The first part stops it at the
+       edge of the window. */
+    right: max((100% - 100vw) / 2 + 0.5rem, 100% - 2rem - 5.3 * var(--headline) - 36svh);
+  }
 }
 
 /* On phones the Add to cart bar covers the bottom, so the footer needs room. */

@@ -1,13 +1,11 @@
-import Image from "next/image";
 import { saveProduct } from "@/actions/admin";
 import type { AdminProduct } from "@/lib/admin";
 import { lightLevels, wateringLevels } from "@/lib/care";
 import { getCategories } from "@/lib/categories";
 import ActionForm from "./ActionForm";
-import Field from "./Field";
+import Field, { SelectField, TextAreaField } from "./Field";
 import PhotoField from "./PhotoField";
-
-const boxStyle = "mt-1 block w-full border-2 border-ink bg-wall px-3 font-normal";
+import ProductPicture from "./ProductPicture";
 
 // Used to add a product (no product given) and to edit one.
 export default async function ProductForm({ product }: { product?: AdminProduct }) {
@@ -19,68 +17,82 @@ export default async function ProductForm({ product }: { product?: AdminProduct 
       action={saveProduct.bind(null, product?.id ?? null)}
       button={product ? "Save details" : "Add product"}
       savedText="Saved"
-      className="max-w-2xl space-y-5"
+      className="max-w-2xl space-y-6"
     >
       <Field label="Name" name="name" defaultValue={product?.name} maxLength={80} required />
-      <Select
+      <SelectField
         label="Category"
         name="category"
-        value={product?.category_slug ?? ""}
+        placeholder="Choose"
+        defaultValue={product?.category_slug}
         options={categories.map((category) => [category.slug, category.name])}
-        isRequired
+        required
       />
       <Field
         label="Other names"
-        hint="Optional. Helps people find it in search."
+        hint="Helps people find it in search."
         name="also_known_as"
         defaultValue={product?.also_known_as}
         maxLength={120}
       />
-      <label className="block text-lg font-semibold">
-        Short description
-        <span className="block text-base font-normal">One or two sentences, up to 160 letters.</span>
-        <textarea name="summary" defaultValue={product?.summary} rows={2} maxLength={160} required className={`${boxStyle} py-2`} />
-      </label>
-      <label className="block text-lg font-semibold">
-        Full description
-        <textarea name="description" defaultValue={product?.description} rows={5} maxLength={2000} required className={`${boxStyle} py-2`} />
-      </label>
+      <TextAreaField
+        label="Short description"
+        hint="One or two sentences, up to 160 letters."
+        name="summary"
+        defaultValue={product?.summary}
+        rows={2}
+        maxLength={160}
+        required
+      />
+      <TextAreaField
+        label="Full description"
+        name="description"
+        defaultValue={product?.description}
+        rows={5}
+        maxLength={2000}
+        required
+      />
       {product && (
-        <Image
-          src={product.image}
+        <ProductPicture
+          image={product.image}
           alt="Current photo"
-          width={160}
-          height={160}
-          className="size-40 border-2 border-ink object-cover"
+          sizes="160px"
+          className="aspect-4/5 w-40"
         />
       )}
       {/* A new key empties the box after a new photo is saved. */}
       <PhotoField key={product?.image} isRequired={!product} />
       <Field
         label="Line under the photo"
-        hint="Optional. For example: Photo shows Cream."
+        hint="For example: Photo shows Cream."
         name="image_note"
         defaultValue={product?.image_note}
         maxLength={80}
       />
-      <fieldset className="grid gap-5 border-2 border-ink p-4 sm:grid-cols-3">
-        <legend className="px-2 text-lg font-bold">Plant tag, for plants only</legend>
-        <Select
+      <fieldset className="grid gap-5 sm:grid-cols-3">
+        <legend className="mb-3 text-lg font-bold tracking-tight">Care icons</legend>
+        <SelectField
           label="Light"
+          note="(plants only)"
           name="light"
-          value={product?.light ?? ""}
+          placeholder="Choose"
+          defaultValue={product?.light ?? ""}
           options={Object.entries(lightLevels).map(([value, { label }]) => [value, label])}
         />
-        <Select
+        <SelectField
           label="Water"
+          note="(plants only)"
           name="watering"
-          value={product?.watering ?? ""}
+          placeholder="Choose"
+          defaultValue={product?.watering ?? ""}
           options={Object.entries(wateringLevels).map(([value, { label }]) => [value, label])}
         />
-        <Select
+        <SelectField
           label="Pets"
+          note="(plants only)"
           name="pet_safe"
-          value={petSafe}
+          placeholder="Choose"
+          defaultValue={petSafe}
           options={[
             ["yes", "Pet safe"],
             ["no", "Not pet safe"],
@@ -88,29 +100,5 @@ export default async function ProductForm({ product }: { product?: AdminProduct 
         />
       </fieldset>
     </ActionForm>
-  );
-}
-
-type SelectProps = {
-  label: string;
-  name: string;
-  value: string;
-  options: string[][];
-  isRequired?: boolean;
-};
-
-function Select({ label, name, value, options, isRequired = false }: SelectProps) {
-  return (
-    <label className="block text-lg font-semibold">
-      {label}
-      <select name={name} defaultValue={value} required={isRequired} className={`${boxStyle} h-12`}>
-        <option value="">Choose</option>
-        {options.map(([value, text]) => (
-          <option key={value} value={value}>
-            {text}
-          </option>
-        ))}
-      </select>
-    </label>
   );
 }

@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import { parseCartLines } from "@/lib/cart-lines";
-import { checkDetails, type CheckoutRequest } from "@/lib/checkout";
+import { checkDelivery, readDelivery, type CheckoutRequest } from "@/lib/checkout";
 import { createOrder } from "@/lib/orders";
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -16,8 +16,8 @@ export async function placeOrder(
   const user = await getUser();
   if (!user) redirect("/sign-in?next=/checkout");
 
-  const checked = checkDetails(request?.details);
-  if ("error" in checked) return checked;
+  const [error] = Object.values(checkDelivery(request?.delivery));
+  if (error) return { error };
 
   const lines = parseCartLines(request.lines);
   if (lines.length === 0) return { error: "Your cart is empty." };
@@ -38,7 +38,7 @@ export async function placeOrder(
   return createOrder({
     userId: user.id,
     checkoutKey: request.checkoutKey,
-    details: checked.details,
+    details: readDelivery(request.delivery),
     payment: request.payment,
     lines,
     suggested: Array.isArray(request.suggested) ? request.suggested : [],

@@ -10,8 +10,8 @@ export default async function CheckoutPage() {
   if (!user) redirect("/sign-in?next=/checkout");
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="mb-6 font-sign text-5xl leading-none text-board">Checkout</h1>
+    <div className="page">
+      <h1 className="headline mb-10 text-5xl sm:mb-14 sm:text-7xl">Checkout</h1>
       <CheckoutForm userId={user.id} userName={user.name} />
     </div>
   );

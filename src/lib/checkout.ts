@@ -1,4 +1,5 @@
 import type { CartLine } from "./cart-lines";
+import { onlyErrors, readBox, type Errors, type Typed } from "./checks";
 
 // We only deliver in Karachi, so the area is picked from a list.
 export const KARACHI_AREAS = [
@@ -22,11 +23,12 @@ export const KARACHI_AREAS = [
   "Other area in Karachi",
 ];
 
+// What is saved with the order.
 export type Details = { name: string; phone: string; area: string; address: string };
 
 // Everything the browser sends when an order is placed.
 export type CheckoutRequest = {
-  details: Details;
+  delivery: Typed; // The boxes of the delivery form, as they were typed.
   payment: "cod" | "paid_test";
   testResult?: "success" | "fail"; // The button pressed on the test payment page.
   lines: CartLine[];
@@ -43,24 +45,42 @@ export function cleanPhone(input: string) {
   return match ? `0${match[1]}` : null;
 }
 
-// Runs in the browser for a quick answer and again on the server, which decides.
-export function checkDetails(input: Partial<Details> | undefined):
-  | { details: Details }
-  | { error: string } {
-  const name = String(input?.name ?? "").trim();
-  const phone = cleanPhone(String(input?.phone ?? ""));
-  const area = String(input?.area ?? "");
-  const address = String(input?.address ?? "").trim();
+export function checkDelivery(typed: Typed | undefined): Errors {
+  const name = readBox(typed, "name");
+  const phone = readBox(typed, "phone");
+  const flat = readBox(typed, "flat");
+  const street = readBox(typed, "street");
 
-  if (name.length < 2 || name.length > 80) {
-    return { error: "Enter the name of the person receiving the order." };
-  }
-  if (!phone) return { error: "Enter a Pakistani mobile number, like 0300 1234567." };
-  if (!KARACHI_AREAS.includes(area)) {
-    return { error: "Choose your area. We only deliver in Karachi." };
-  }
-  if (address.length < 10 || address.length > 300) {
-    return { error: "Enter your full address: flat or house number, building and street." };
-  }
-  return { details: { name, phone, area, address } };
+  return onlyErrors({
+    name: name.length < 2 || name.length > 80 ? "Enter the name of the person receiving it." : undefined,
+    phone: cleanPhone(phone) ? undefined : "Enter a mobile number like 0300 1234567.",
+    area: KARACHI_AREAS.includes(readBox(typed, "area")) ? undefined : "Choose your area.",
+    flat: !flat || flat.length > 40 ? "Enter your flat or house number." : undefined,
+    building: tooLong(typed, "building"),
+    street: street.length < 3 || street.length > 100 ? "Enter your street or block." : undefined,
+    landmark: tooLong(typed, "landmark"),
+  });
+}
+
+// The two boxes that may be left empty.
+function tooLong(typed: Typed | undefined, name: string) {
+  return readBox(typed, name).length > 80 ? "Use 80 letters or fewer." : undefined;
+}
+
+// Turns boxes that passed the check into what is saved with the order.
+// The parts of the address are joined into one line.
+export function readDelivery(typed: Typed): Details {
+  const landmark = readBox(typed, "landmark");
+  const address = [
+    readBox(typed, "flat"),
+    readBox(typed, "building"),
+    readBox(typed, "street"),
+    landmark && `Landmark: ${landmark}`,
+  ];
+  return {
+    name: readBox(typed, "name"),
+    phone: cleanPhone(readBox(typed, "phone"))!,
+    area: readBox(typed, "area"),
+    address: address.filter(Boolean).join(", "),
+  };
 }

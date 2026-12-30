@@ -10,9 +10,9 @@ export default async function TestPaymentPage() {
   if (!user) redirect("/sign-in?next=/checkout");
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <h1 className="font-sign text-5xl leading-none text-board">Test payment</h1>
-      <p className="my-6 bg-paint p-4 text-xl font-bold">
+    <div className="page max-w-2xl">
+      <h1 className="headline text-5xl sm:text-7xl">Test payment</h1>
+      <p className="mt-8 mb-10 rounded-2xl bg-forest p-6 text-lg font-semibold text-wall">
         Demo store. Do not enter real card details.
       </p>
       <TestPayment userId={user.id} />
