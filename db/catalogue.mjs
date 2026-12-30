@@ -194,7 +194,7 @@ export const products = [
     summary: "A light pot with hangers, for trailing plants on a balcony or by a window.",
     description:
       "Hang it from a ceiling hook or balcony rail and let a money plant or spider plant spill over the side. It is made of plastic, so it stays light even after watering. Use a hook rated for at least 5 kg. Small is 15 cm wide and medium is 20 cm.",
-    image_note: "Photo shows Clay red",
+    image_note: "Photo shows White",
     variants: pots(["Clay red", "White"], [
       ["Small", 550, [15, 11]],
       ["Medium", 950, [9, 7]],
