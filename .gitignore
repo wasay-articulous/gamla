@@ -43,7 +43,8 @@ next-env.d.ts
 # the template file with names only is safe to share
 !.env.example
 
-# course brief and private viva notes
+# course brief, private viva notes and test results
 /Brief/
 /brief/
 /VIVA.md
+/TESTS.md
