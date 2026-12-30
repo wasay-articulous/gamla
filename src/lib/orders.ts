@@ -167,6 +167,23 @@ export async function getOrderForUser(id: number, userId: number) {
   return rows[0] ?? null;
 }
 
+export type OrderSummary = Pick<Order, "id" | "status" | "total" | "created_at"> & {
+  item_count: number;
+};
+
+export async function getOrdersForUser(userId: number) {
+  const { rows } = await pool.query<OrderSummary>(
+    `SELECT o.id, o.status, o.total, o.created_at, SUM(i.quantity)::int AS item_count
+     FROM orders o
+     JOIN order_items i ON i.order_id = o.id
+     WHERE o.user_id = $1
+     GROUP BY o.id
+     ORDER BY o.id DESC`,
+    [userId],
+  );
+  return rows;
+}
+
 export async function getOrderItems(orderId: number) {
   const { rows } = await pool.query<OrderItem>(
     `SELECT id, product_name, size, colour, price, quantity, from_suggestion
