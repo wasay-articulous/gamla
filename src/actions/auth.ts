@@ -6,6 +6,7 @@ import { createSession, deleteSession } from "@/lib/auth";
 import { checkSignIn, checkSignUp, readBox } from "@/lib/checks";
 import { pool } from "@/lib/db";
 import type { FormResult } from "@/lib/forms";
+import { countTry, forgetTries, getIp, MAX_TRIES } from "@/lib/sign-in-tries";
 
 // Only these two places are allowed, so a link cannot send people to another site.
 function pageAfterSignIn(formData: FormData) {
@@ -44,17 +45,27 @@ export async function signIn(formData: FormData): Promise<FormResult> {
   const [error] = Object.values(checkSignIn(typed));
   if (error) return { error };
 
+  // Five wrong passwords block this email from this IP address only. The owner of the
+  // account can still sign in from anywhere else.
+  const email = readBox(typed, "email").toLowerCase();
+  const ip = await getIp();
+  const tries = await countTry(email, ip);
+  const blocked = { error: "Too many wrong passwords. Wait 15 minutes, then try again." };
+  if (tries > MAX_TRIES) return blocked;
+
   const result = await pool.query<{ id: number; password_hash: string }>(
     "SELECT id, password_hash FROM users WHERE email = $1",
-    [readBox(typed, "email").toLowerCase()],
+    [email],
   );
   const user = result.rows[0];
 
   // The same message for both mistakes, so it does not reveal who has an account.
   if (!user || !(await bcrypt.compare(String(typed.password), user.password_hash))) {
+    if (tries === MAX_TRIES) return blocked;
     return { error: "Wrong email or password. Check both and try again." };
   }
 
+  await forgetTries(email, ip);
   await createSession(user.id);
   redirect(pageAfterSignIn(formData));
 }

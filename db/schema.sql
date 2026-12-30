@@ -60,6 +60,16 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires_at TIMESTAMPTZ NOT NULL
 );
 
+-- Counts wrong passwords for one email from one IP address. A row is removed after a
+-- correct password, or 15 minutes after the last try that counted.
+CREATE TABLE IF NOT EXISTS sign_in_tries (
+  email    TEXT NOT NULL,
+  ip       TEXT NOT NULL,
+  tries    INTEGER NOT NULL DEFAULT 1,
+  last_try TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (email, ip)
+);
+
 -- checkout_key is made by the browser once for each checkout. The UNIQUE rule
 -- means the same checkout can never be saved as two orders.
 CREATE TABLE IF NOT EXISTS orders (
