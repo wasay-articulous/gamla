@@ -64,7 +64,7 @@ export default async function ProductForm({ product }: { product?: AdminProduct 
       <PhotoField key={product?.image} isRequired={!product} />
       <Field
         label="Line under the photo"
-        hint="For example: Photo shows Cream."
+        hint="For example: Photo shows Cream. The page opens with that colour."
         name="image_note"
         defaultValue={product?.image_note}
         maxLength={80}

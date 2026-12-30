@@ -24,13 +24,20 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const product = await getProduct((await params).slug);
   if (!product || product.variants.length === 0) notFound();
 
-  // A suggestion links here with ?variant=12. Otherwise start on the first
-  // size that is in stock.
+  // The line under a pot's photo names its colour, such as "Photo shows Cream".
+  // The page opens with that colour, so the photo and the choice always match.
+  const inPhoto = product.variants.filter(
+    (variant) => variant.colour && product.image_note.includes(variant.colour),
+  );
+  const choices = inPhoto.length > 0 ? inPhoto : product.variants;
+
+  // A suggestion links here with ?variant=12. Otherwise start on the first size
+  // that is in stock.
   const wanted = Number((await searchParams).variant);
   const startWith =
     product.variants.find((variant) => variant.id === wanted) ??
-    product.variants.find((variant) => variant.stock > 0) ??
-    product.variants[0];
+    choices.find((variant) => variant.stock > 0) ??
+    choices[0];
 
   // Only plants have a watering value, so only plants get suggestions.
   const suggestions = product.watering ? await getSuggestions(product.watering) : {};
