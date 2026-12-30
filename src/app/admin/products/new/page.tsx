@@ -6,8 +6,8 @@ export default async function NewProductPage() {
 
   return (
     <>
-      <h1 className="font-sign text-5xl leading-none text-board">Add a product</h1>
-      <p className="mt-2 mb-6 text-lg">
+      <h1 className="headline text-4xl sm:text-5xl">Add a product</h1>
+      <p className="mt-3 mb-8 max-w-md text-soft">
         It stays hidden from customers until you add a size and choose to show it.
       </p>
       <ProductForm />

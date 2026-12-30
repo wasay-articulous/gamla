@@ -19,7 +19,7 @@ export default async function HomePage() {
       <section className="hero relative isolate -mt-18 overflow-hidden bg-forest text-wall">
         <div className="fade-in absolute inset-0 -z-10 bg-[url(/hero/leaf-shadows.webp)] bg-cover bg-center" />
         <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col justify-between gap-8 px-5 pt-[max(6.5rem,14svh)] pb-8 sm:px-8 sm:pb-[6svh]">
-          <h1 className="headline -ml-1 text-[clamp(4rem,20.5vw,8rem)] md:text-[clamp(5rem,min(13.6vw,24svh),11.75rem)]">
+          <h1 className="headline -ml-1 text-[clamp(4rem,20.5vw,8rem)] md:text-(length:--headline)">
             Plants that like your flat
           </h1>
           <Image
@@ -29,7 +29,7 @@ export default async function HomePage() {
             height={1590}
             preload
             sizes="(min-width: 768px) 28rem, 60vw"
-            className="absolute right-0 bottom-0 h-[66svh] w-auto translate-x-[6%] md:h-[90svh]"
+            className="hero-plant absolute right-0 bottom-0 h-[66svh] w-auto max-w-none"
           />
           <div className="max-w-36 md:max-w-xs">
             <p>Matched to your light, your routine and your pets.</p>
@@ -55,7 +55,8 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-40">
         <h2 className="headline max-w-2xl text-5xl sm:text-7xl">Safe for cats and dogs</h2>
         <p className="mt-5 max-w-sm text-soft">
-          Plants that can live with a pet that chews. Look for the paw on every plant.
+          Plants that can live with a pet that chews. A paw with a line through it means the plant is not
+          safe for pets.
         </p>
         <div className="mt-10 sm:mt-16">
           <ProductGrid products={petSafePlants} />

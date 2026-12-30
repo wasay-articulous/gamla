@@ -16,15 +16,15 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const products = await getProducts(filters);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-sign text-4xl leading-none break-words text-board sm:text-5xl">
+    <div className="page">
+      <h1 className="headline text-5xl break-words sm:text-7xl lg:text-8xl">
         {filters.search ? `Results for "${filters.search}"` : "Everything we sell"}
       </h1>
-      <p className="mt-2 mb-6 text-lg">
+      <p className="mt-5 mb-10 text-soft">
         {products.length} {products.length === 1 ? "product" : "products"}. Filters apply to plants only.
       </p>
       <FilterForm path="/shop" filters={filters} />
-      <div className="mt-8">
+      <div className="mt-12">
         {products.length > 0 ? <ProductGrid products={products} /> : <NoResults />}
       </div>
     </div>

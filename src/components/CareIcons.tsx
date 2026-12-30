@@ -64,8 +64,6 @@ export default function CareIcons({ light, watering, petSafe, showWords = false 
     },
     {
       words: petSafe ? "Pet safe" : "Not pet safe",
-      // Cards only show the paw when the plant is safe.
-      isHidden: !petSafe && !showWords,
       icon: (
         <Icon>
           <g fill="currentColor" stroke="none">
@@ -75,7 +73,13 @@ export default function CareIcons({ light, watering, petSafe, showWords = false 
             <ellipse cx="19" cy="11" rx="2" ry="2.7" />
             <path d="M12 11.5c3.3 0 6.4 3.9 6.4 6.8 0 1.9-1.5 2.9-3 2.9-1.4 0-2.1-.6-3.4-.6s-2 .6-3.4.6c-1.5 0-3-1-3-2.9 0-2.9 3.1-6.8 6.4-6.8z" />
           </g>
-          {!petSafe && <path d="M3 3l18 18" strokeWidth="2" />}
+          {/* A line through the paw, with a gap in the page colour so it stands out. */}
+          {!petSafe && (
+            <>
+              <path d="M3 3l18 18" stroke="var(--color-paper)" strokeWidth="4.5" />
+              <path d="M3 3l18 18" strokeWidth="2" />
+            </>
+          )}
         </Icon>
       ),
     },
@@ -83,14 +87,12 @@ export default function CareIcons({ light, watering, petSafe, showWords = false 
 
   return (
     <ul className={showWords ? "flex flex-wrap gap-x-6 gap-y-2 text-sm" : "flex gap-1.5 text-leaf"}>
-      {items.map((item) =>
-        item.isHidden ? null : (
-          <li key={item.words} title={item.words} className="flex items-center gap-2">
-            {item.icon}
-            <span className={showWords ? "" : "sr-only"}>{item.words}</span>
-          </li>
-        ),
-      )}
+      {items.map((item) => (
+        <li key={item.words} title={item.words} className="flex items-center gap-2">
+          {item.icon}
+          <span className={showWords ? "" : "sr-only"}>{item.words}</span>
+        </li>
+      ))}
     </ul>
   );
 }

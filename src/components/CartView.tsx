@@ -1,27 +1,27 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { setQuantity, usePricedCart } from "@/lib/cart";
 import { MAX_QUANTITY } from "@/lib/cart-lines";
 import { FREE_DELIVERY_FROM, formatPrice, stockMessage } from "@/lib/money";
+import ProductPicture from "./ProductPicture";
 import Totals from "./Totals";
 
 const roundButton =
-  "size-11 border-2 border-ink text-2xl leading-none font-bold hover:bg-paint disabled:cursor-not-allowed disabled:opacity-40";
+  "size-11 cursor-pointer rounded-full bg-tile text-xl leading-none font-semibold transition-colors hover:bg-ink/15 disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function CartView() {
   const { lines, cart, isUpdating, failed } = usePricedCart();
 
   if (failed) {
-    return <p role="alert" className="text-lg">We could not load your cart. Refresh the page to try again. Nothing was lost.</p>;
+    return <p role="alert">We could not load your cart. Refresh the page to try again. Nothing was lost.</p>;
   }
-  if (!lines || !cart) return <p className="text-lg">Loading your cart.</p>;
+  if (!lines || !cart) return <p>Loading your cart.</p>;
   if (lines.length === 0) {
     return (
-      <div className="text-lg">
+      <div>
         <p>Your cart is empty.</p>
-        <Link href="/shop" className="mt-4 inline-block bg-board px-6 py-3 font-bold text-wall hover:bg-ink">
+        <Link href="/shop" className="button mt-6">
           Find a plant
         </Link>
       </div>
@@ -36,20 +36,20 @@ export default function CartView() {
   const canCheckOut = !isUpdating && !hasTooMany && notSold.length === 0;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
+    <div className="grid gap-12 lg:grid-cols-[1fr_24rem] lg:gap-20">
       <div>
         {notSold.length > 0 && (
-          <div role="alert" className="mb-4 border-2 border-geru p-4 text-lg">
+          <div role="alert" className="alert mb-6">
             <p>Something in your cart is no longer sold.</p>
             <button
               onClick={() => notSold.forEach((line) => setQuantity(line.variantId, 0))}
-              className="mt-2 font-bold underline"
+              className="mt-1 cursor-pointer font-semibold underline underline-offset-4"
             >
               Remove it
             </button>
           </div>
         )}
-        <ul className="divide-y-2 divide-ink border-y-2 border-ink">
+        <ul className="divide-y divide-ink/10 border-y border-ink/10">
           {cart.items.map((item) => {
             const quantity =
               lines.find((line) => line.variantId === item.variant_id)?.quantity ?? 0;
@@ -57,31 +57,30 @@ export default function CartView() {
             const options = [item.size, item.colour].filter(Boolean).join(", ");
 
             return (
-              <li key={item.variant_id} className="flex gap-4 py-4">
-                <Image
-                  src={item.image}
+              <li key={item.variant_id} className="flex gap-4 py-5 sm:gap-6">
+                <ProductPicture
+                  image={item.image}
                   alt=""
-                  width={112}
-                  height={112}
-                  className="size-20 shrink-0 object-cover sm:size-28"
+                  sizes="112px"
+                  className="aspect-4/5 w-20 shrink-0 self-start sm:w-28"
                 />
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/product/${item.slug}?variant=${item.variant_id}`}
-                    className="font-sign text-2xl leading-none hover:underline"
+                    className="text-lg leading-tight font-semibold underline-offset-4 hover:underline"
                   >
                     {item.name}
                   </Link>
-                  <p>
+                  <p className="mt-1 text-sm text-soft">
                     {options}, {formatPrice(item.price)} each
                   </p>
                   {quantity >= item.stock && (
-                    <p className="font-bold text-geru">
+                    <p className="mt-1 text-sm font-semibold text-error">
                       {stockMessage(item.stock)}
                       {quantity > item.stock && ". Lower the quantity to check out."}
                     </p>
                   )}
-                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
                     <button
                       aria-label={`One less ${item.name}, ${options}`}
                       disabled={quantity === 1}
@@ -90,7 +89,7 @@ export default function CartView() {
                     >
                       -
                     </button>
-                    <span className="min-w-6 text-center text-xl font-bold">{quantity}</span>
+                    <span className="min-w-6 text-center font-semibold">{quantity}</span>
                     <button
                       aria-label={`One more ${item.name}, ${options}`}
                       disabled={quantity >= Math.min(item.stock, MAX_QUANTITY)}
@@ -102,11 +101,11 @@ export default function CartView() {
                     <button
                       aria-label={`Remove ${item.name}, ${options}`}
                       onClick={() => setQuantity(item.variant_id, 0)}
-                      className="px-1 py-2 font-semibold underline"
+                      className="cursor-pointer px-2 py-2.5 text-sm underline underline-offset-4 hover:text-leaf"
                     >
                       Remove
                     </button>
-                    <span className="ml-auto text-lg font-bold">{formatPrice(item.price * quantity)}</span>
+                    <span className="ml-auto font-semibold">{formatPrice(item.price * quantity)}</span>
                   </div>
                 </div>
               </li>
@@ -115,24 +114,21 @@ export default function CartView() {
         </ul>
       </div>
 
-      <div className="border-2 border-ink p-5 lg:self-start">
+      <div className="rounded-2xl bg-tile p-6 sm:p-8 lg:self-start">
         <div aria-live="polite" className={isUpdating ? "opacity-50" : ""}>
           <Totals subtotal={cart.subtotal} delivery={cart.delivery} total={cart.total} />
           {cart.delivery > 0 && (
-            <p className="mt-2">
+            <p className="mt-3 text-sm text-soft">
               Spend {formatPrice(FREE_DELIVERY_FROM - cart.subtotal)} more for free delivery.
             </p>
           )}
         </div>
         {canCheckOut ? (
-          <Link
-            href="/checkout"
-            className="mt-5 block bg-board px-6 py-4 text-center text-xl font-bold text-wall hover:bg-ink"
-          >
+          <Link href="/checkout" className="button mt-6 w-full">
             Check out
           </Link>
         ) : (
-          <p className="mt-5 bg-ink/60 px-6 py-4 text-center text-xl font-bold text-wall">Check out</p>
+          <p className="mt-6 rounded-full bg-soft px-8 py-4 text-center font-semibold text-wall">Check out</p>
         )}
       </div>
     </div>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import FilterForm from "@/components/FilterForm";
 import NoResults from "@/components/NoResults";
 import ProductGrid from "@/components/ProductGrid";
-import { categoryColours, getCategory, isPlantCategory } from "@/lib/categories";
+import { getCategory, isPlantCategory } from "@/lib/categories";
 import { readFilters, type SearchParams } from "@/lib/filters";
 import { getProducts } from "@/lib/products";
 
@@ -30,26 +30,20 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const products = await getProducts({ ...filters, category: slug });
 
   return (
-    <>
-      <header className={categoryColours(slug)}>
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-          <h1 className="font-sign text-5xl leading-none sm:text-6xl">{category.name}</h1>
-          <p className="mt-2 text-lg">{category.description}</p>
+    <div className="page">
+      <h1 className="headline text-5xl sm:text-7xl lg:text-8xl">{category.name}</h1>
+      <p className="mt-5 mb-10 max-w-md text-soft">{category.description}</p>
+      {isPlantCategory(slug) && (
+        <div className="mb-12">
+          <FilterForm
+            path={`/category/${slug}`}
+            filters={filters}
+            // Every plant on the low light page has the same light level.
+            showLight={slug !== "low-light-plants"}
+          />
         </div>
-      </header>
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {isPlantCategory(slug) && (
-          <div className="mb-8">
-            <FilterForm
-              path={`/category/${slug}`}
-              filters={filters}
-              // Every plant on the low light page has the same light level.
-              showLight={slug !== "low-light-plants"}
-            />
-          </div>
-        )}
-        {products.length > 0 ? <ProductGrid products={products} /> : <NoResults />}
-      </div>
-    </>
+      )}
+      {products.length > 0 ? <ProductGrid products={products} /> : <NoResults />}
+    </div>
   );
 }

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import ProductPicture from "@/components/ProductPicture";
 import { getAllProducts } from "@/lib/admin";
 import { requireAdmin } from "@/lib/auth";
 
@@ -10,31 +10,30 @@ export default async function AdminProductsPage() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-sign text-5xl leading-none text-board">Products and stock</h1>
-        <Link href="/admin/products/new" className="bg-board px-5 py-3 text-lg font-bold text-wall hover:bg-ink">
+        <h1 className="headline text-4xl sm:text-5xl">Products and stock</h1>
+        <Link href="/admin/products/new" className="button px-6 py-3 text-sm">
           Add a product
         </Link>
       </div>
-      <ul className="mt-6 divide-y-2 divide-ink border-y-2 border-ink text-lg">
+      <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
         {products.map((product) => (
           <li key={product.id}>
             <Link
               href={`/admin/products/${product.id}`}
-              className="flex items-center gap-4 py-3 hover:bg-paint"
+              className="flex items-center gap-4 py-3 transition-colors hover:text-leaf"
             >
-              <Image
-                src={product.image}
+              <ProductPicture
+                image={product.image}
                 alt=""
-                width={64}
-                height={64}
-                className="size-16 shrink-0 object-cover"
+                sizes="64px"
+                className="aspect-4/5 w-14 shrink-0"
               />
               <span className="min-w-0 flex-1">
-                <span className="block font-bold underline">{product.name}</span>
-                {product.category_name}
+                <span className="block font-semibold underline underline-offset-4">{product.name}</span>
+                <span className="text-sm text-soft">{product.category_name}</span>
               </span>
-              <span className="text-right">
-                {product.is_hidden && <span className="block font-bold text-geru">Hidden</span>}
+              <span className="text-right text-sm">
+                {product.is_hidden && <span className="block font-semibold text-error">Hidden</span>}
                 {product.total_stock} in stock
               </span>
             </Link>
