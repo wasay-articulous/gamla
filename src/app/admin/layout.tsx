@@ -15,6 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Link href="/admin" className="py-2 hover:text-leaf">Overview</Link>
         <Link href="/admin/orders" className="py-2 hover:text-leaf">Orders</Link>
         <Link href="/admin/products" className="py-2 hover:text-leaf">Products and stock</Link>
+        <Link href="/admin/messages" className="py-2 hover:text-leaf">Messages</Link>
       </nav>
       {children}
     </div>

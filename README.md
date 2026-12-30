@@ -25,7 +25,8 @@ orders are delivered and no real payments are taken.
 - Orders and stock are saved together in one database transaction, so two people cannot buy the last item and a double click makes one order.
 - Customers see only their own orders and each order's status.
 - Admin area: add, edit and hide products, upload photos, change stock, and move orders through placed, shipped, delivered or cancelled. Cancelling puts the stock back. The role is checked on the server every time.
-- Contact, delivery, returns and privacy pages, including what to do when a plant arrives damaged and how to ask for your data to be deleted.
+- Contact form with an email, an optional order number and a message. Messages are saved in the database and shown in the admin area. One internet address can send five in an hour.
+- Delivery, returns and privacy pages, including what to do when a plant arrives damaged and how to ask for your data to be deleted.
 - **SEO:** a unique title and description for every page, `/sitemap.xml`, and product data (JSON-LD) with prices in PKR and stock for every size.
 - **Google Analytics 4:** `view_item`, `add_to_cart`, `begin_checkout` and `purchase`. A purchase is sent once per order. Names, emails, phone numbers and addresses are never sent, and only the live site sends anything.
 - **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil. Orders remember which items came from a suggestion, and the admin sees what share of orders included one.
@@ -46,7 +47,7 @@ Open `/api/health` to check that the site can reach the database.
 
 - `src/app`: one folder for each page
 - `src/components`: the parts pages are made of, such as product cards and forms
-- `src/lib`: the rules, such as totals, stock, sign in, suggestions and analytics
+- `src/lib`: the rules, such as totals, stock, sign in, messages, suggestions and analytics
 - `src/actions`: what the server does when a form is sent
 - `db`: the tables and the starting catalogue
 - `scripts`: the two setup commands above

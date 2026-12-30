@@ -70,6 +70,23 @@ CREATE TABLE IF NOT EXISTS sign_in_tries (
   PRIMARY KEY (email, ip)
 );
 
+-- What people write on the contact page. The order number is what they typed, so it can
+-- be empty or wrong.
+CREATE TABLE IF NOT EXISTS messages (
+  id           SERIAL PRIMARY KEY,
+  email        TEXT NOT NULL,
+  order_number INTEGER,
+  message      TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Counts the messages from one IP address. The hour starts with the first one.
+CREATE TABLE IF NOT EXISTS message_counts (
+  ip      TEXT PRIMARY KEY,
+  sent    INTEGER NOT NULL DEFAULT 1,
+  started TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 -- checkout_key is made by the browser once for each checkout. The UNIQUE rule
 -- means the same checkout can never be saved as two orders.
 CREATE TABLE IF NOT EXISTS orders (

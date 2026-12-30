@@ -37,6 +37,29 @@ export function checkSignUp(typed: Typed): Errors {
   });
 }
 
+// Reads a longer text and keeps its lines. The browser sends each new line as two
+// characters, so they are turned back into one before the text is measured.
+export function readMessage(typed: Typed) {
+  return String(typed.message ?? "").replace(/\r\n/g, "\n").trim();
+}
+
+export function checkContact(typed: Typed): Errors {
+  const orderNumber = readBox(typed, "order_number");
+  const message = readMessage(typed);
+
+  return onlyErrors({
+    email: checkEmail(readBox(typed, "email")),
+    order_number:
+      !orderNumber || /^\d{4,9}$/.test(orderNumber)
+        ? undefined
+        : "Enter only the number, like 1020, or leave it empty.",
+    message:
+      message.length < 10 || message.length > 1000
+        ? "Write your message, 10 to 1,000 letters."
+        : undefined,
+  });
+}
+
 // Drops the boxes that have no message.
 export function onlyErrors(messages: Record<string, string | undefined>): Errors {
   return Object.fromEntries(

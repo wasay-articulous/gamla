@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ContactForm from "@/components/ContactForm";
 import PolicyPage, { Section } from "@/components/PolicyPage";
+import { getUser } from "@/lib/auth";
+import type { SearchParams } from "@/lib/filters";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,25 +11,29 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
+  const isSent = (await searchParams).sent === "1";
+  const user = await getUser();
+
   return (
     <PolicyPage
       title="Contact"
       intro="Question about a plant or an order? Write to us and we will help."
     >
-      <Section title="Write to us">
-        <p>
-          Gamla is run by one student, so we answer messages on{" "}
-          <a href="https://github.com/wasay-articulous/gamla/issues" className="text-link">
-            our GitHub page
-          </a>
-          . You need a free GitHub account to write there.
-        </p>
-        <p>
-          <strong>Everyone can read those messages.</strong> Give your order number only. Never write
-          your address, phone number, email or password.
-        </p>
-      </Section>
+      {isSent ? (
+        <Section title="Thank you">
+          <p role="status">We have your message. We will answer by email.</p>
+          <p>
+            <Link href="/contact" className="text-link">
+              Write another message
+            </Link>
+          </p>
+        </Section>
+      ) : (
+        <Section title="Write to us">
+          <ContactForm email={user?.email} />
+        </Section>
+      )}
       <Section title="What to tell us">
         <ul>
           <li>
@@ -37,7 +44,8 @@ export default function ContactPage() {
             .
           </li>
           <li>
-            <strong>A damaged plant:</strong> the order number and a photo of the plant. Read{" "}
+            <strong>A damaged plant:</strong> the order number and what is wrong. Keep a photo of the
+            plant. Read{" "}
             <Link href="/returns" className="text-link">
               Returns
             </Link>{" "}
