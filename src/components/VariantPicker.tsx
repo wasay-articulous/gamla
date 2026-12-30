@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { DELIVERY_FEE, FREE_DELIVERY_FROM, formatPrice } from "@/lib/money";
+import { DELIVERY_FEE, FREE_DELIVERY_FROM, formatPrice, stockMessage } from "@/lib/money";
 import type { Variant } from "@/lib/products";
 import type { Suggestion } from "@/lib/suggestions";
+import AddToCart from "./AddToCart";
 
 type Props = {
   productName: string;
@@ -13,12 +14,6 @@ type Props = {
   startWith: Variant;
   suggestions: Record<string, Suggestion[]>;
 };
-
-function stockMessage(stock: number) {
-  if (stock === 0) return "Out of stock";
-  if (stock <= 3) return `Only ${stock} left`;
-  return `${stock} in stock`;
-}
 
 // One row of choices, such as every size or every colour.
 function Choices(props: {
@@ -97,6 +92,11 @@ export default function VariantPicker({ productName, variants, startWith, sugges
           : `Delivery in Karachi is ${formatPrice(DELIVERY_FEE)}, or free from ${formatPrice(FREE_DELIVERY_FROM)}.`}
       </p>
 
+      <div className="mt-5">
+        {/* The key starts a fresh button, without the old message, for each size. */}
+        <AddToCart key={selected.id} variantId={selected.id} stock={selected.stock} />
+      </div>
+
       {matching.length > 0 && (
         <section className="mt-8 bg-enamel p-4 text-wall sm:p-5">
           <h2 className="font-sign text-2xl leading-tight text-paint">
@@ -104,10 +104,10 @@ export default function VariantPicker({ productName, variants, startWith, sugges
           </h2>
           <ul className="mt-3 space-y-3">
             {matching.map((item) => (
-              <li key={item.variant_id}>
+              <li key={item.variant_id} className="bg-wall p-2 text-ink">
                 <Link
                   href={`/product/${item.slug}?variant=${item.variant_id}`}
-                  className="group flex gap-3 bg-wall p-2 text-ink"
+                  className="group flex gap-3"
                 >
                   <Image
                     src={item.image}
@@ -124,6 +124,9 @@ export default function VariantPicker({ productName, variants, startWith, sugges
                     <span className="mt-1 block text-[0.95rem]">{item.reason}</span>
                   </span>
                 </Link>
+                <div className="mt-2">
+                  <AddToCart variantId={item.variant_id} stock={item.stock} isSuggestion />
+                </div>
               </li>
             ))}
           </ul>

@@ -8,6 +8,7 @@ export type Suggestion = {
   size: string;
   colour: string;
   price: number;
+  stock: number;
   reason: string;
 };
 
@@ -48,7 +49,7 @@ export async function getSuggestions(watering: string): Promise<Record<string, S
 
   // Rule 3: only suggest things that are in stock right now.
   const result = await pool.query<Omit<Suggestion, "reason">>(
-    `SELECT v.id AS variant_id, p.slug, p.name, p.image, v.size, v.colour, v.price
+    `SELECT v.id AS variant_id, p.slug, p.name, p.image, v.size, v.colour, v.price, v.stock
      FROM variants v
      JOIN products p ON p.id = v.product_id
      WHERE p.slug IN ($1, $2) AND p.is_hidden = FALSE AND v.stock > 0

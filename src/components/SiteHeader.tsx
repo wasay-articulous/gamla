@@ -1,5 +1,6 @@
 import Form from "next/form";
 import Link from "next/link";
+import CartLink from "./CartLink";
 
 const links = [
   { href: "/category/low-light-plants", name: "Low light plants" },
@@ -19,6 +20,9 @@ export default function SiteHeader() {
           >
             Gamla <span lang="ur">گملا</span>
           </Link>
+          <div className="flex items-center gap-4 sm:order-last">
+            <CartLink />
+          </div>
           {/* Sends the visitor to /shop?q=whatever-they-typed */}
           <Form action="/shop" className="flex w-full sm:w-96">
             <input
