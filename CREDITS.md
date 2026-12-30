@@ -18,6 +18,7 @@ to 1000 by 1000 pixels and saved again as a JPEG. Nothing else was changed.
 | `ceramic-pot.jpg` | Dave Salter | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/burros-tail-in-yellow-ceramic-planter) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
 | `terracotta-clay-pot.jpg` | Matthew Henry | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/single-sprout-in-a-pot) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
 | `hanging-pot.jpg` | Ian S | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_hanging_basket_at_the_Golden_Jubilee,_Yarn_-_geograph.org.uk_-_3534348.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `self-watering-white-pot.jpg` | Shopify Partners | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/artificial-plant-in-white-pot) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
 | `indoor-potting-mix.jpg` | Neslihan Gunaydin | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trowel.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `succulent-mix.jpg` | Amanda Kirsh | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/plant-potting-tools-and-soil-on-a-light-background) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
 | `liquid-plant-food.jpg` | Avelino Calvar Martinez | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/person-pours-water-into-a-small-potted-plant) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
@@ -28,8 +29,8 @@ version is shared under the same CC BY-SA 2.0 licence.
 
 ## Drawings and fonts
 
-`self-watering-pot.jpg` is a drawing made for this project. It shows how the pot
-works: water in the tank, soil above it and a wick between them.
+`self-watering-white-pot.jpg` shows a similar plain white pot. We found no freely
+licensed photo of a pot with a water tank. The product page says it is a similar pot.
 
 The plant row, the kerb stripe, the plant tag icons and the site icon were drawn
 for this project. The fonts are Lalezar and Mukta from Google Fonts, both under

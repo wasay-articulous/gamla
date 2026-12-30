@@ -207,7 +207,8 @@ export const products = [
     summary: "Fill the tank at the bottom and the plant drinks as it needs. Good for thirsty plants.",
     description:
       "A wick pulls water up from a tank under the soil, so the plant is never flooded and rarely dry. It helps with thirsty plants in summer and when you travel for a few days. Do not use it for succulents, which need to dry out. Small is 15 cm wide, medium 20 cm and large 28 cm.",
-    image_note: "Drawing shows White",
+    image: "/products/self-watering-white-pot.jpg",
+    image_note: "Photo shows White (a similar pot)",
     variants: pots(["White", "Green"], [
       ["Small", 950, [10, 8]],
       ["Medium", 1650, [8, 5]],
