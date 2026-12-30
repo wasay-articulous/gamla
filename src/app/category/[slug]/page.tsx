@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: category.name,
     description: `${category.description} Buy online from Gamla, delivered in Karachi.`,
+    alternates: { canonical: `/category/${category.slug}` },
   };
 }
 

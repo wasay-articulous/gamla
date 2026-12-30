@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Shop all plants, pots and soil",
   description:
     "Search every houseplant, pot and soil mix at Gamla. Filter by light, watering and pet safety. Delivery in Karachi.",
+  alternates: { canonical: "/shop" },
 };
 
 export default async function ShopPage({ searchParams }: { searchParams: SearchParams }) {

@@ -3,11 +3,13 @@ import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { SITE_URL } from "@/lib/seo";
 
 // One font for the whole site. One file holds every weight.
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Gamla | Houseplants for Karachi flats",
     template: "%s | Gamla",

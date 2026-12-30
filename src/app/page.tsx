@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CategoryTile from "@/components/CategoryTile";
@@ -7,6 +8,8 @@ import { getProducts } from "@/lib/products";
 
 // Read the database on every visit instead of once when the site is built.
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const [categories, petSafePlants] = await Promise.all([

@@ -6,7 +6,9 @@ import ProductPicture from "@/components/ProductPicture";
 import VariantPicker from "@/components/VariantPicker";
 import { lightLevels, wateringLevels } from "@/lib/care";
 import type { SearchParams } from "@/lib/filters";
+import { formatPrice } from "@/lib/money";
 import { getProduct } from "@/lib/products";
+import { getProductData } from "@/lib/seo";
 import { getSuggestions } from "@/lib/suggestions";
 
 type Props = {
@@ -17,7 +19,12 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct((await params).slug);
   if (!product) return { title: "Page not found" };
-  return { title: product.name, description: product.summary };
+  return {
+    title: `${product.name}, delivered in Karachi`,
+    description: `${product.summary} From ${formatPrice(Math.min(...product.variants.map((variant) => variant.price)))}.`,
+    // The same address for every ?variant=, so Google sees one page.
+    alternates: { canonical: `/product/${product.slug}` },
+  };
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {
@@ -44,6 +51,13 @@ export default async function ProductPage({ params, searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-5 pb-24 sm:px-8 sm:pt-8 sm:pb-40">
+      <script
+        type="application/ld+json"
+        // Changing "<" stops text typed in the admin area from ending this script early.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(getProductData(product)).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:gap-16">
         <div className="md:sticky md:top-8 md:self-start">
           <ProductPicture
