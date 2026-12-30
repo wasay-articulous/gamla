@@ -15,14 +15,14 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
   return (
     <>
-      <h1 className="font-sign text-5xl leading-none text-board">Orders</h1>
-      <ul className="mt-6 flex flex-wrap gap-2 font-bold">
+      <h1 className="headline text-4xl sm:text-5xl">Orders</h1>
+      <ul className="mt-8 flex flex-wrap gap-2 text-sm font-semibold">
         {[["", "All"], ...Object.entries(statusLabels)].map(([value, label]) => (
           <li key={value}>
             <Link
               href={value ? `/admin/orders?status=${value}` : "/admin/orders"}
               aria-current={value === (status ?? "") ? "page" : undefined}
-              className="block border-2 border-ink px-4 py-2 hover:bg-paint aria-[current=page]:bg-ink aria-[current=page]:text-wall"
+              className="block rounded-full bg-tile px-4 py-2 transition-colors hover:bg-ink/15 aria-[current=page]:bg-forest aria-[current=page]:text-wall"
             >
               {label}
             </Link>
@@ -30,17 +30,17 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         ))}
       </ul>
       {orders.length === 0 ? (
-        <p className="mt-6 text-lg">No orders here.</p>
+        <p className="mt-8">No orders here.</p>
       ) : (
-        <ul className="mt-6 divide-y-2 divide-ink border-y-2 border-ink text-lg">
+        <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
           {orders.map((order) => (
             <li key={order.id}>
               <Link
                 href={`/admin/orders/${order.id}`}
-                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 hover:bg-paint"
+                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 transition-colors hover:text-leaf"
               >
                 <span className="min-w-0">
-                  <span className="block font-bold break-words underline">
+                  <span className="block font-semibold break-words underline underline-offset-4">
                     Order {order.id}, {order.name}
                   </span>
                   {order.area}, {formatDate(order.created_at)}
@@ -55,7 +55,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           ))}
         </ul>
       )}
-      {orders.length === 100 && <p className="mt-4">Showing the newest 100 orders.</p>}
+      {orders.length === 100 && <p className="mt-4 text-sm text-soft">Showing the newest 100 orders.</p>}
     </>
   );
 }

@@ -8,7 +8,7 @@ export default function CartLink() {
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
 
   return (
-    <Link href="/cart" className="bg-paint px-3 py-2 font-bold text-ink hover:bg-wall">
+    <Link href="/cart" className="rounded-full bg-wall px-4 py-2 text-sm font-semibold whitespace-nowrap text-forest transition-colors hover:bg-tile">
       Cart ({count})
     </Link>
   );

@@ -10,35 +10,35 @@ export default async function AdminPage() {
 
   return (
     <>
-      <h1 className="font-sign text-5xl leading-none text-board">Overview</h1>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        <section className="border-2 border-ink p-5 text-lg">
-          <h2 className="font-bold">Orders to pack</h2>
-          <p className="font-sign text-6xl leading-none text-geru">{waiting}</p>
-          <Link href="/admin/orders?status=placed" className="mt-2 inline-block font-semibold underline">
+      <h1 className="headline text-4xl sm:text-5xl">Overview</h1>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <section className="rounded-2xl bg-tile p-6">
+          <h2 className="text-sm font-semibold">Orders to pack</h2>
+          <p className="headline mt-3 text-6xl">{waiting}</p>
+          <Link href="/admin/orders?status=placed" className="mt-3 inline-block text-sm underline underline-offset-4 hover:text-leaf">
             See them
           </Link>
         </section>
-        <section className="border-2 border-ink p-5 text-lg">
-          <h2 className="font-bold">Orders with a suggested pot or soil</h2>
-          <p className="font-sign text-6xl leading-none text-enamel">{share}%</p>
-          <p className="mt-2">
+        <section className="rounded-2xl bg-tile p-6">
+          <h2 className="text-sm font-semibold">Orders with a suggested pot or soil</h2>
+          <p className="headline mt-3 text-6xl">{share}%</p>
+          <p className="mt-3 text-sm text-soft">
             {with_suggestion} of {counted} orders. Cancelled orders are not counted.
           </p>
         </section>
       </div>
 
-      <h2 className="mt-10 font-sign text-3xl leading-none">Low stock</h2>
+      <h2 className="mt-12 text-2xl font-bold tracking-tight">Low stock</h2>
       {lowStock.length === 0 ? (
-        <p className="mt-4 text-lg">Nothing is running low.</p>
+        <p className="mt-4">Nothing is running low.</p>
       ) : (
-        <ul className="mt-4 divide-y-2 divide-ink border-y-2 border-ink text-lg">
+        <ul className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
           {lowStock.map((item) => (
-            <li key={item.id} className="flex flex-wrap justify-between gap-x-6 py-2">
-              <Link href={`/admin/products/${item.product_id}`} className="font-semibold underline">
+            <li key={item.id} className="flex flex-wrap justify-between gap-x-6 py-3">
+              <Link href={`/admin/products/${item.product_id}`} className="underline underline-offset-4 hover:text-leaf">
                 {item.name}, {[item.size, item.colour].filter(Boolean).join(", ")}
               </Link>
-              <span className="font-bold text-geru">{stockMessage(item.stock)}</span>
+              <span className="font-semibold text-error">{stockMessage(item.stock)}</span>
             </li>
           ))}
         </ul>

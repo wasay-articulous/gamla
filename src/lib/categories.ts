@@ -22,18 +22,6 @@ export const getCategory = cache(async (slug: string): Promise<Category | null> 
   return result.rows[0] ?? null;
 });
 
-// Each category has its own paint colour across the site.
-const colours: Record<string, string> = {
-  "low-light-plants": "bg-board text-wall",
-  "bright-light-plants": "bg-paint text-ink",
-  pots: "bg-geru text-wall",
-  "soil-and-care": "bg-enamel text-wall",
-};
-
-export function categoryColours(slug: string) {
-  return colours[slug] ?? "bg-ink text-wall";
-}
-
 export function isPlantCategory(slug: string) {
   return slug.endsWith("-plants");
 }

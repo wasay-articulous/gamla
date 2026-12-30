@@ -11,8 +11,8 @@ export default function VariantForm({ productId, variant }: { productId: number;
       action={saveVariant.bind(null, productId, variant?.id ?? null, variant?.stock ?? 0)}
       button={variant ? "Save" : "Add size"}
       savedText="Saved"
-      className="grid grid-cols-2 items-end gap-3 border-2 border-ink p-4 sm:grid-cols-[1fr_1fr_7rem_6rem_auto]"
-      buttonClassName="h-12 bg-board px-5 font-bold text-wall hover:bg-ink disabled:bg-ink/60"
+      className="grid grid-cols-2 items-end gap-3 rounded-2xl bg-tile p-4 text-sm sm:grid-cols-[1fr_1fr_7rem_6rem_auto] sm:p-5"
+      buttonClassName="button h-12 px-6 py-0"
     >
       {/* The key changes when the numbers do, so the boxes always show the latest
           stock and not what was typed before. */}

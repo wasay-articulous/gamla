@@ -28,26 +28,28 @@ export default function AddToCart({ variantId, stock, isSuggestion = false }: Pr
   else if (!canAdd) label = "All in your cart";
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div>
       <button
         onClick={handleClick}
         disabled={!canAdd}
-        className={`bg-board font-bold text-wall hover:bg-ink disabled:cursor-not-allowed disabled:bg-ink/60 ${
-          isSuggestion ? "px-4 py-2" : "px-8 py-4 text-xl"
+        className={`rounded-full font-semibold transition-colors disabled:cursor-not-allowed ${
+          isSuggestion
+            ? "bg-tile px-5 py-2.5 hover:bg-forest hover:text-wall disabled:text-soft disabled:hover:bg-tile"
+            : "w-full bg-forest px-8 py-4 text-wall hover:bg-leaf disabled:bg-soft"
         }`}
       >
         {label}
       </button>
-      <span role="status">
+      <p role="status" className="text-sm">
         {wasAdded && inCart > 0 && (
-          <>
+          <span className="fade-in mt-2 block">
             {inCart} in your cart.{" "}
-            <Link href="/cart" className="font-bold underline">
+            <Link href="/cart" className="font-semibold underline underline-offset-4">
               View cart
             </Link>
-          </>
+          </span>
         )}
-      </span>
+      </p>
     </div>
   );
 }

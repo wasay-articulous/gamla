@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { DELIVERY_FEE, FREE_DELIVERY_FROM, formatPrice, stockMessage } from "@/lib/money";
 import type { Variant } from "@/lib/products";
 import type { Suggestion } from "@/lib/suggestions";
 import AddToCart from "./AddToCart";
+import ProductPicture from "./ProductPicture";
 
 type Props = {
   productName: string;
@@ -23,13 +23,13 @@ function Choices(props: {
   onChoose: (option: string) => void;
 }) {
   return (
-    <fieldset className="mt-5">
-      <legend className="text-lg font-bold">{props.label}</legend>
-      <div className="mt-2 flex flex-wrap gap-2">
+    <fieldset className="mt-8">
+      <legend className="text-sm font-semibold">{props.label}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
         {props.options.map((option) => (
           <label
             key={option}
-            className="cursor-pointer border-2 border-ink px-4 py-2 text-lg font-semibold has-checked:bg-board has-checked:text-wall has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-enamel"
+            className="cursor-pointer rounded-full bg-tile px-6 py-3 font-medium transition-colors hover:bg-ink/15 has-checked:bg-forest has-checked:text-wall has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-leaf"
           >
             <input
               type="radio"
@@ -80,51 +80,49 @@ export default function VariantPicker({ productName, variants, startWith, sugges
         />
       )}
 
-      <div aria-live="polite" className="mt-6">
-        <p className="font-sign text-5xl leading-none text-geru">{formatPrice(selected.price)}</p>
-        <p className={`mt-1 text-lg font-bold ${selected.stock === 0 ? "text-geru" : "text-board"}`}>
+      <div aria-live="polite" className="mt-8">
+        <p className="text-3xl font-bold tracking-tight">{formatPrice(selected.price)}</p>
+        <p className={`mt-1 text-sm ${selected.stock <= 3 ? "text-error" : "text-soft"}`}>
           {stockMessage(selected.stock)}
         </p>
       </div>
-      <p className="mt-1">
+
+      {/* On phones this is a bar fixed to the bottom of the screen, near the thumb. */}
+      <div className="buy-bar mt-6 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:mt-0 max-md:flex max-md:items-center max-md:gap-5 max-md:border-t max-md:border-ink/10 max-md:bg-paper max-md:px-5 max-md:py-3">
+        <p className="font-bold md:hidden">{formatPrice(selected.price)}</p>
+        <div className="flex-1">
+          {/* The key starts a fresh button, without the old message, for each size. */}
+          <AddToCart key={selected.id} variantId={selected.id} stock={selected.stock} />
+        </div>
+      </div>
+      <p className="mt-4 text-sm text-soft">
         {selected.price >= FREE_DELIVERY_FROM
           ? "Free delivery in Karachi."
           : `Delivery in Karachi is ${formatPrice(DELIVERY_FEE)}, or free from ${formatPrice(FREE_DELIVERY_FROM)}.`}
       </p>
 
-      <div className="mt-5">
-        {/* The key starts a fresh button, without the old message, for each size. */}
-        <AddToCart key={selected.id} variantId={selected.id} stock={selected.stock} />
-      </div>
-
       {matching.length > 0 && (
-        <section className="mt-8 bg-enamel p-4 text-wall sm:p-5">
-          <h2 className="font-sign text-2xl leading-tight text-paint">
+        <section className="mt-12">
+          <h2 className="text-lg font-bold tracking-tight">
             Fits a {selected.size.toLowerCase()} {productName.toLowerCase()}
           </h2>
-          <ul className="mt-3 space-y-3">
+          <ul className="mt-4 grid grid-cols-2 gap-4">
             {matching.map((item) => (
-              <li key={item.variant_id} className="bg-wall p-2 text-ink">
-                <Link
-                  href={`/product/${item.slug}?variant=${item.variant_id}`}
-                  className="group flex gap-3"
-                >
-                  <Image
-                    src={item.image}
+              <li key={item.variant_id} className="flex flex-col text-sm">
+                <Link href={`/product/${item.slug}?variant=${item.variant_id}`} className="group block">
+                  <ProductPicture
+                    image={item.image}
                     alt=""
-                    width={96}
-                    height={96}
-                    className="size-24 shrink-0 object-cover"
+                    sizes="(min-width: 768px) 230px, 50vw"
+                    className="aspect-square"
                   />
-                  <span className="leading-snug">
-                    <strong className="group-hover:underline">{item.name}</strong>
-                    <span className="block">
-                      {[item.size, item.colour].filter(Boolean).join(", ")}, {formatPrice(item.price)}
-                    </span>
-                    <span className="mt-1 block text-[0.95rem]">{item.reason}</span>
+                  <strong className="mt-3 block font-semibold">{item.name}</strong>
+                  <span className="block text-soft">
+                    {[item.size, item.colour].filter(Boolean).join(", ")}, {formatPrice(item.price)}
                   </span>
+                  <span className="mt-2 block">{item.reason}</span>
                 </Link>
-                <div className="mt-2">
+                <div className="mt-auto pt-3">
                   <AddToCart variantId={item.variant_id} stock={item.stock} isSuggestion />
                 </div>
               </li>

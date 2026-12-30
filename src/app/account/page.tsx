@@ -15,40 +15,36 @@ export default async function AccountPage() {
   const orders = await getOrdersForUser(user.id);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="font-sign text-5xl leading-none text-board">Hello, {user.name}</h1>
-      <p className="mt-2 text-lg break-words">Signed in as {user.email}</p>
-      {user.role === "admin" && (
-        <Link href="/admin" className="mt-4 inline-block bg-board px-5 py-3 text-lg font-bold text-wall hover:bg-ink">
-          Open the admin area
-        </Link>
-      )}
-      <div className="mt-4">
-        <ActionForm
-          action={signOut}
-          button="Sign out"
-          buttonClassName="border-2 border-ink px-4 py-2 font-bold hover:bg-paint"
-        />
+    <div className="page max-w-4xl">
+      <h1 className="headline text-5xl break-words sm:text-7xl">Hello, {user.name}</h1>
+      <p className="mt-5 break-words text-soft">Signed in as {user.email}</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        {user.role === "admin" && (
+          <Link href="/admin" className="button px-5 py-2.5">
+            Open the admin area
+          </Link>
+        )}
+        <ActionForm action={signOut} button="Sign out" buttonClassName="button-light" />
       </div>
 
-      <h2 className="mt-12 font-sign text-3xl leading-none">Your orders</h2>
+      <h2 className="mt-16 text-3xl font-bold tracking-tight">Your orders</h2>
       {orders.length === 0 ? (
-        <p className="mt-4 text-lg">
+        <p className="mt-4">
           You have not ordered anything yet.{" "}
-          <Link href="/shop" className="font-semibold underline">
+          <Link href="/shop" className="text-link">
             Find a plant
           </Link>
         </p>
       ) : (
-        <ul className="mt-4 divide-y-2 divide-ink border-y-2 border-ink">
+        <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
           {orders.map((order) => (
             <li key={order.id}>
               <Link
                 href={`/orders/${order.id}`}
-                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 text-lg hover:bg-paint"
+                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 transition-colors hover:text-leaf"
               >
                 <span>
-                  <span className="block font-bold underline">Order {order.id}</span>
+                  <span className="block font-semibold underline underline-offset-4">Order {order.id}</span>
                   {formatDate(order.created_at)}
                 </span>
                 <span>

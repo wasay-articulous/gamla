@@ -13,12 +13,12 @@ type Props = {
 
 function Select(props: { label: string; name: string; value?: string; options: Record<string, Option> }) {
   return (
-    <label className="block flex-1 font-semibold">
+    <label className="block text-sm font-semibold sm:w-48">
       {props.label}
       <select
         name={props.name}
         defaultValue={props.value ?? ""}
-        className="mt-1 block h-12 w-full border-2 border-ink bg-wall px-3 font-normal"
+        className="box mt-1.5 h-12 font-normal"
       >
         <option value="">Any</option>
         {Object.entries(props.options).map(([value, option]) => (
@@ -39,25 +39,25 @@ export default function FilterForm({ path, filters, showLight = true }: Props) {
       action={path}
       // A new key redraws the form when the filters change, so "Clear" empties it.
       key={JSON.stringify(filters)}
-      className="grid grid-cols-2 items-end gap-4 border-2 border-ink p-4 lg:flex"
+      className="grid grid-cols-2 items-end gap-x-4 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-5"
     >
       {filters.search && <input type="hidden" name="q" value={filters.search} />}
       {showLight && (
         <Select label="Light" name="light" value={filters.light} options={lightLevels} />
       )}
       <Select label="Watering" name="water" value={filters.watering} options={wateringLevels} />
-      <label className="flex h-12 items-center gap-2 font-semibold">
+      <label className="flex h-12 items-center gap-2.5 text-sm font-semibold">
         <input
           type="checkbox"
           name="pet"
           value="yes"
           defaultChecked={filters.petSafe}
-          className="size-6 accent-board"
+          className="size-5 accent-forest"
         />
         Pet safe only
       </label>
-      <button className="h-12 bg-board px-5 font-bold text-wall hover:bg-ink">Show plants</button>
-      <Link href={path} className="font-semibold underline lg:flex lg:h-12 lg:items-center">
+      <button className="button h-12 px-6 py-0 text-sm">Show plants</button>
+      <Link href={path} className="flex h-12 items-center text-sm underline underline-offset-4 hover:text-leaf">
         Clear filters
       </Link>
     </Form>

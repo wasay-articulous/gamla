@@ -19,7 +19,8 @@ orders are delivered and no real payments are taken.
 - A plant tag on every plant showing light, watering and whether it is safe for pets.
 - Cart kept in the browser. It holds only item numbers and quantities, and the server supplies every price and total.
 - Accounts with hashed passwords and a sign-in cookie that scripts cannot read.
-- Checkout for Karachi addresses, with cash on delivery or a test payment that can succeed or fail. No card details are asked for.
+- Checkout for Karachi addresses, with separate boxes for area, flat, building, street and landmark, and cash on delivery or a test payment that can succeed or fail. No card details are asked for.
+- Clear messages under each box in the forms, and a button to show or hide the password. The server checks everything again.
 - Orders and stock are saved together in one database transaction, so two people cannot buy the last item and a double click makes one order.
 - Customers see only their own orders and each order's status.
 - Admin area: add, edit and hide products, upload photos, change stock, and move orders through placed, shipped, delivered or cancelled. Cancelling puts the stock back. The role is checked on the server every time.
@@ -45,14 +46,16 @@ Open `/api/health` to check that the site can reach the database.
 - [bcryptjs](https://www.npmjs.com/package/bcryptjs): hashes passwords
 - [sharp](https://sharp.pixelplumbing.com): resizes photos uploaded by the admin
 - [@vercel/functions](https://vercel.com/docs/functions): closes idle database connections on Vercel
-- Lalezar and Mukta fonts from Google Fonts
+- Schibsted Grotesk font from Google Fonts
 
 The project started from the official `create-next-app` template.
 
 ## Photos
 
 Every photo, its photographer and its licence is listed in [CREDITS.md](CREDITS.md).
+The backgrounds were removed so that every product sits on the same plain tile.
 
 ## AI tools used
 
-Claude Code (Anthropic) was used to write and test code for this project.
+Claude Code (Anthropic) was used to write and test code for this project, and to
+remove the backgrounds from the product photos.

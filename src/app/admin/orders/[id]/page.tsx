@@ -24,16 +24,16 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
 
   return (
     <>
-      <h1 className="font-sign text-5xl leading-none text-board">Order {order.id}</h1>
-      <p className="mt-2 text-lg">{formatDate(order.created_at)}</p>
-      <div className="mt-4 mb-8 flex flex-wrap items-start gap-4 text-lg">
+      <h1 className="headline text-4xl sm:text-5xl">Order {order.id}</h1>
+      <p className="mt-3 text-soft">{formatDate(order.created_at)}</p>
+      <div className="mt-6 mb-12 flex flex-wrap items-center gap-3">
         <StatusBadge status={order.status} />
         {nextStatuses[order.status].map((next) => (
           <ActionForm
             key={next}
             action={moveOrder.bind(null, order.id, next)}
             button={buttonText[next]!}
-            buttonClassName={`border-2 border-ink px-4 py-1 font-bold hover:bg-ink hover:text-wall ${next === "cancelled" ? "text-geru-dark" : ""}`}
+            buttonClassName={`button-light text-sm ${next === "cancelled" ? "text-error" : ""}`}
           />
         ))}
       </div>

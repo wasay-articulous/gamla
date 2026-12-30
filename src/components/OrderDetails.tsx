@@ -8,30 +8,30 @@ type Props = { order: Order; items: OrderItem[]; showSuggestions?: boolean };
 // The items, totals and address of one order. Customers and admins both see this.
 export default function OrderDetails({ order, items, showSuggestions = false }: Props) {
   return (
-    <div className="grid gap-10 md:grid-cols-2">
+    <div className="grid gap-12 md:grid-cols-2 lg:gap-20">
       <div>
-        <h2 className="font-sign text-3xl leading-none">Items</h2>
-        <ul className="my-4 divide-y-2 divide-ink border-y-2 border-ink text-lg">
+        <h2 className="text-2xl font-bold tracking-tight">Items</h2>
+        <ul className="my-5 divide-y divide-ink/10 border-y border-ink/10">
           {items.map((item) => (
-            <li key={item.id} className="flex justify-between gap-4 py-2">
+            <li key={item.id} className="flex justify-between gap-4 py-3">
               <span>
                 {item.quantity} x {item.product_name},{" "}
                 {[item.size, item.colour].filter(Boolean).join(", ")}
                 {showSuggestions && item.from_suggestion && (
-                  <span className="block text-base font-semibold text-enamel">
+                  <span className="block text-sm font-semibold text-leaf">
                     Added from a suggestion
                   </span>
                 )}
               </span>
-              <span>{formatPrice(item.price * item.quantity)}</span>
+              <span className="whitespace-nowrap">{formatPrice(item.price * item.quantity)}</span>
             </li>
           ))}
         </ul>
         <Totals subtotal={order.subtotal} delivery={order.delivery} total={order.total} />
       </div>
-      <div className="text-lg">
-        <h2 className="font-sign text-3xl leading-none">Delivery</h2>
-        <address className="mt-4 break-words whitespace-pre-line not-italic">
+      <div className="min-w-0">
+        <h2 className="text-2xl font-bold tracking-tight">Delivery</h2>
+        <address className="mt-5 break-words whitespace-pre-line not-italic">
           {order.name}
           <br />
           {order.phone}
@@ -40,8 +40,8 @@ export default function OrderDetails({ order, items, showSuggestions = false }: 
           <br />
           {order.area === "Other area in Karachi" ? "Karachi" : `${order.area}, Karachi`}
         </address>
-        <h2 className="mt-8 font-sign text-3xl leading-none">Payment</h2>
-        <p className="mt-2">{paymentLabels[order.payment]}</p>
+        <h2 className="mt-10 text-2xl font-bold tracking-tight">Payment</h2>
+        <p className="mt-3">{paymentLabels[order.payment]}</p>
       </div>
     </div>
   );

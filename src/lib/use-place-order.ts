@@ -8,7 +8,7 @@ import type { CheckoutRequest } from "./checkout";
 import { callAction } from "./forms";
 import { clearCheckout, getCheckoutKey } from "./checkout-storage";
 
-type Choice = Pick<CheckoutRequest, "details" | "payment" | "testResult">;
+type Choice = Pick<CheckoutRequest, "delivery" | "payment" | "testResult">;
 
 // Shared by the checkout form and the test payment page.
 export function usePlaceOrder(userId: number) {

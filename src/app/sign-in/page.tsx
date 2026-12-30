@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { signIn } from "@/actions/auth";
-import ActionForm from "@/components/ActionForm";
-import Field from "@/components/Field";
+import SignInForm from "@/components/SignInForm";
 import { getUser } from "@/lib/auth";
 import type { SearchParams } from "@/lib/filters";
 
@@ -14,28 +12,17 @@ export default async function SignInPage({ searchParams }: { searchParams: Searc
   const goesToCheckout = (await searchParams).next === "/checkout";
 
   return (
-    <div className="mx-auto max-w-md px-4 py-10 sm:px-6">
-      <h1 className="font-sign text-5xl leading-none text-board">Sign in</h1>
-      {goesToCheckout && <p className="mt-2 text-lg">Sign in to check out. Your cart is saved.</p>}
-      <div className="mt-6">
-        <ActionForm action={signIn} button="Sign in">
-          {goesToCheckout && <input type="hidden" name="next" value="/checkout" />}
-          <Field label="Email" name="email" type="email" autoComplete="email" required />
-          <Field
-            label="Password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
-        </ActionForm>
+    <div className="page max-w-lg">
+      <h1 className="headline text-6xl sm:text-7xl">Sign in</h1>
+      {goesToCheckout && (
+        <p className="mt-5 text-soft">Sign in to check out. Your cart is saved.</p>
+      )}
+      <div className="mt-10">
+        <SignInForm goesToCheckout={goesToCheckout} />
       </div>
-      <p className="mt-6 text-lg">
+      <p className="mt-8 text-sm">
         New here?{" "}
-        <Link
-          href={goesToCheckout ? "/sign-up?next=/checkout" : "/sign-up"}
-          className="font-semibold underline"
-        >
+        <Link href={goesToCheckout ? "/sign-up?next=/checkout" : "/sign-up"} className="text-link">
           Create an account
         </Link>
       </p>

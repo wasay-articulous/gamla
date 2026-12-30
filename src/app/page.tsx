@@ -1,7 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import CategoryBoard from "@/components/CategoryBoard";
-import KerbStripe from "@/components/KerbStripe";
-import PotRow from "@/components/PotRow";
+import CategoryTile from "@/components/CategoryTile";
 import ProductGrid from "@/components/ProductGrid";
 import { getCategories } from "@/lib/categories";
 import { getProducts } from "@/lib/products";
@@ -17,58 +16,60 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="bg-paint">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-2 lg:gap-12">
-          <div className="lg:pb-14">
-            <p lang="ur" dir="rtl" className="font-sign text-2xl text-geru sm:text-left sm:text-3xl">
-              کراچی کے فلیٹوں کے لیے پودے
-            </p>
-            <h1 className="painted-letters mt-2 font-sign text-5xl leading-[0.95] text-balance text-board [--letter-shade:#ffffff] sm:text-7xl">
-              Plants that like living in a flat
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed">
-              Dark lounge, sunny balcony or a cat that chews everything. Gamla
-              sells plants matched to your room, with the pot and soil to go
-              with them.
-            </p>
+      <section className="hero relative isolate -mt-18 overflow-hidden bg-forest text-wall">
+        <div className="fade-in absolute inset-0 -z-10 bg-[url(/hero/leaf-shadows.webp)] bg-cover bg-center" />
+        <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col justify-between gap-8 px-5 pt-[max(6.5rem,14svh)] pb-8 sm:px-8 sm:pb-[6svh]">
+          <h1 className="headline -ml-1 text-[clamp(4rem,20.5vw,8rem)] md:text-(length:--headline)">
+            Plants that like your flat
+          </h1>
+          <Image
+            src="/hero/plant.webp"
+            alt="Snake plant in a white pot"
+            width={639}
+            height={1590}
+            preload
+            sizes="(min-width: 768px) 28rem, 60vw"
+            className="hero-plant absolute right-0 bottom-0 h-[66svh] w-auto max-w-none"
+          />
+          <div className="max-w-36 md:max-w-xs">
+            <p>Matched to your light, your routine and your pets.</p>
             <Link
               href="/shop"
-              className="mt-6 inline-block bg-board px-6 py-3 text-lg font-bold text-wall hover:bg-ink"
+              className="mt-6 inline-block rounded-full bg-wall px-6 py-3.5 font-semibold whitespace-nowrap text-forest transition-colors hover:bg-tile md:px-8"
             >
-              Shop everything
+              Shop plants
             </Link>
           </div>
-          <PotRow />
         </div>
       </section>
-      <KerbStripe />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <h2 className="font-sign text-4xl text-board sm:text-5xl">What we sell</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-40">
+        <h2 className="headline text-5xl sm:text-7xl">What we sell</h2>
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-16 sm:gap-x-6 lg:grid-cols-4">
           {categories.map((category) => (
-            <CategoryBoard key={category.slug} category={category} />
+            <CategoryTile key={category.slug} category={category} />
           ))}
         </ul>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16">
-        <h2 className="font-sign text-4xl text-board sm:text-5xl">Safe for cats and dogs</h2>
-        <p className="mt-1 mb-6 text-lg">
-          Plants that can live with a pet that chews. The tag on every plant tells you.
+      <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 sm:pt-40">
+        <h2 className="headline max-w-2xl text-5xl sm:text-7xl">Safe for cats and dogs</h2>
+        <p className="mt-5 max-w-sm text-soft">
+          Plants that can live with a pet that chews. A paw with a line through it means the plant is not
+          safe for pets.
         </p>
-        <ProductGrid products={petSafePlants} />
+        <div className="mt-10 sm:mt-16">
+          <ProductGrid products={petSafePlants} />
+        </div>
       </section>
 
-      <section className="bg-enamel text-wall">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <h2 className="font-sign text-3xl text-paint sm:text-4xl">Delivery in Karachi only</h2>
-          <p className="mt-1 text-lg">
-            {/* &nbsp; keeps "Rs" and the number on the same line. */}
-            Rs&nbsp;250 per order. Free when your order is Rs&nbsp;1,500 or more.
-            Pay cash when it arrives.
-          </p>
-        </div>
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-40">
+        <h2 className="headline max-w-3xl text-5xl sm:text-7xl">Delivered in Karachi</h2>
+        <p className="mt-5 max-w-sm text-soft">
+          {/* &nbsp; keeps "Rs" and the number on the same line. */}
+          Rs&nbsp;250 per order. Free when your order is Rs&nbsp;1,500 or more. Pay cash when it
+          arrives.
+        </p>
       </section>
     </>
   );

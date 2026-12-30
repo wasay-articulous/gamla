@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PlantTag from "@/components/PlantTag";
+import CareIcons from "@/components/CareIcons";
+import ProductPicture from "@/components/ProductPicture";
 import VariantPicker from "@/components/VariantPicker";
 import { lightLevels, wateringLevels } from "@/lib/care";
 import type { SearchParams } from "@/lib/filters";
@@ -36,31 +36,39 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const suggestions = product.watering ? await getSuggestions(product.watering) : {};
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-      <p>
-        <Link href={`/category/${product.category_slug}`} className="font-semibold underline">
-          {product.category_name}
-        </Link>
-      </p>
-      <div className="mt-4 grid gap-8 md:grid-cols-2 md:gap-12">
-        <div>
-          <Image
-            src={product.image}
+    <div className="mx-auto max-w-7xl px-5 pt-5 pb-24 sm:px-8 sm:pt-8 sm:pb-40">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <div className="md:sticky md:top-8 md:self-start">
+          <ProductPicture
+            image={product.image}
             alt={product.name}
-            width={1000}
-            height={1000}
-            preload
-            sizes="(min-width: 1152px) 530px, (min-width: 768px) 50vw, 100vw"
-            className="aspect-square w-full object-cover"
+            sizes="(min-width: 1280px) 690px, (min-width: 768px) 55vw, 100vw"
+            className="aspect-square md:aspect-auto md:h-[min(85svh,52rem)]"
+            isFirst
           />
-          {product.image_note && <p className="mt-2 text-sm">{product.image_note}</p>}
-          <PlantTag light={product.light} watering={product.watering} petSafe={product.pet_safe} />
+          {product.image_note && <p className="mt-3 text-sm text-soft">{product.image_note}</p>}
         </div>
 
-        <div>
-          <h1 className="font-sign text-5xl leading-none text-board sm:text-6xl">{product.name}</h1>
-          {product.also_known_as && <p className="mt-2">Also called {product.also_known_as}</p>}
-          <p className="mt-3 text-xl leading-snug">{product.summary}</p>
+        <div className="lg:py-6">
+          <Link
+            href={`/category/${product.category_slug}`}
+            className="text-sm text-soft underline-offset-4 hover:underline"
+          >
+            {product.category_name}
+          </Link>
+          <h1 className="headline mt-3 text-6xl sm:text-7xl lg:text-8xl">{product.name}</h1>
+          {product.also_known_as && (
+            <p className="mt-4 text-sm text-soft">Also called {product.also_known_as}</p>
+          )}
+          <p className="mt-5 max-w-md">{product.summary}</p>
+          <div className="mt-6">
+            <CareIcons
+              light={product.light}
+              watering={product.watering}
+              petSafe={product.pet_safe}
+              showWords
+            />
+          </div>
 
           <VariantPicker
             key={startWith.id}
@@ -72,31 +80,33 @@ export default async function ProductPage({ params, searchParams }: Props) {
         </div>
       </div>
 
-      <section className="mt-10 max-w-2xl text-lg leading-relaxed">
-        <h2 className="font-sign text-3xl text-board">
+      <section className="mt-24 grid gap-8 border-t border-ink/10 pt-12 sm:mt-32 md:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <h2 className="headline text-4xl sm:text-5xl">
           {product.light ? "Looking after it" : "Good to know"}
         </h2>
-        <p className="mt-2">{product.description}</p>
-        {product.light && product.watering && (
-          <dl className="mt-4 space-y-2">
-            <div>
-              <dt className="inline font-bold">Light: </dt>
-              <dd className="inline">{lightLevels[product.light].advice}</dd>
-            </div>
-            <div>
-              <dt className="inline font-bold">Water: </dt>
-              <dd className="inline">{wateringLevels[product.watering].advice}</dd>
-            </div>
-            <div>
-              <dt className="inline font-bold">Pets: </dt>
-              <dd className="inline">
-                {product.pet_safe
-                  ? "Safe to keep around cats and dogs."
-                  : "Not safe for cats and dogs. Keep it where they cannot chew it."}
-              </dd>
-            </div>
-          </dl>
-        )}
+        <div className="max-w-md">
+          <p>{product.description}</p>
+          {product.light && product.watering && (
+            <dl className="mt-8 space-y-4 text-sm">
+              <div>
+                <dt className="font-semibold">Light</dt>
+                <dd className="text-soft">{lightLevels[product.light].advice}</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Water</dt>
+                <dd className="text-soft">{wateringLevels[product.watering].advice}</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Pets</dt>
+                <dd className="text-soft">
+                  {product.pet_safe
+                    ? "Safe to keep around cats and dogs."
+                    : "Not safe for cats and dogs. Keep it where they cannot chew it."}
+                </dd>
+              </div>
+            </dl>
+          )}
+        </div>
       </section>
     </div>
   );
