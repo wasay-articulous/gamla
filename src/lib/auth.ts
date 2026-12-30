@@ -70,3 +70,11 @@ export async function requireUser(): Promise<User> {
   if (!user) redirect("/sign-in");
   return user;
 }
+
+// Every admin page and every admin action starts with this line. Hiding a link is
+// not protection: the role is read from the database each time.
+export async function requireAdmin(): Promise<User> {
+  const user = await requireUser();
+  if (user.role !== "admin") redirect("/no-access");
+  return user;
+}

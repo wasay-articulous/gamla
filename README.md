@@ -21,7 +21,9 @@ orders are delivered and no real payments are taken.
 - Accounts with hashed passwords and a sign-in cookie that scripts cannot read.
 - Checkout for Karachi addresses, with cash on delivery or a test payment that can succeed or fail. No card details are asked for.
 - Orders and stock are saved together in one database transaction, so two people cannot buy the last item and a double click makes one order.
-- **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil.
+- Customers see only their own orders and each order's status.
+- Admin area: add, edit and hide products, upload photos, change stock, and move orders through placed, shipped, delivered or cancelled. Cancelling puts the stock back. The role is checked on the server every time.
+- **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil. Orders remember which items came from a suggestion, and the admin sees what share of orders included one.
 
 ## Set up on your own computer
 
@@ -41,6 +43,7 @@ Open `/api/health` to check that the site can reach the database.
 - [Tailwind CSS](https://tailwindcss.com): styling
 - [pg](https://node-postgres.com): talks to the Postgres database
 - [bcryptjs](https://www.npmjs.com/package/bcryptjs): hashes passwords
+- [sharp](https://sharp.pixelplumbing.com): resizes photos uploaded by the admin
 - [@vercel/functions](https://vercel.com/docs/functions): closes idle database connections on Vercel
 - Lalezar and Mukta fonts from Google Fonts
 

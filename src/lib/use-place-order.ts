@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { placeOrder } from "@/actions/checkout";
 import { clearCart, readSuggested, usePricedCart } from "./cart";
 import type { CheckoutRequest } from "./checkout";
+import { callAction } from "./forms";
 import { clearCheckout, getCheckoutKey } from "./checkout-storage";
 
 type Choice = Pick<CheckoutRequest, "details" | "payment" | "testResult">;
@@ -20,15 +21,15 @@ export function usePlaceOrder(userId: number) {
   function place(choice: Choice) {
     if (!lines || !cart) return;
     startSending(async () => {
-      const result = await placeOrder({
-        ...choice,
-        lines,
-        suggested: readSuggested(),
-        checkoutKey: getCheckoutKey(lines),
-        seenTotal: cart.total,
-      }).catch(() => ({
-        error: "We could not reach the store. Try again. You will not be charged twice.",
-      }));
+      const result = await callAction(() =>
+        placeOrder({
+          ...choice,
+          lines,
+          suggested: readSuggested(),
+          checkoutKey: getCheckoutKey(lines),
+          seenTotal: cart.total,
+        }),
+      );
 
       if ("error" in result) {
         setError(result.error); // The cart is left exactly as it was.

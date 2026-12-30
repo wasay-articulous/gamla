@@ -155,6 +155,54 @@ export async function createOrder(
   }
 }
 
+// Which way an order can move. Delivered and cancelled are the end of the road,
+// so an order can only be cancelled once and its stock only comes back once.
+export const nextStatuses: Record<OrderStatus, OrderStatus[]> = {
+  placed: ["shipped", "cancelled"],
+  shipped: ["delivered", "cancelled"],
+  delivered: [],
+  cancelled: [],
+};
+
+// Cancelling puts the items back in stock, in the same transaction.
+export async function changeOrderStatus(orderId: number, newStatus: OrderStatus) {
+  const db = await pool.connect();
+  try {
+    await db.query("BEGIN");
+
+    // The lock makes a second admin, or a second click, wait for this change.
+    const { rows } = await db.query<{ status: OrderStatus }>(
+      "SELECT status FROM orders WHERE id = $1 FOR UPDATE",
+      [orderId],
+    );
+    const canMove = rows[0] && nextStatuses[rows[0].status].includes(newStatus);
+    if (canMove) {
+      await db.query("UPDATE orders SET status = $1 WHERE id = $2", [newStatus, orderId]);
+    }
+
+    if (canMove && newStatus === "cancelled") {
+      const items = await db.query<{ variant_id: number; quantity: number }>(
+        "SELECT variant_id, quantity FROM order_items WHERE order_id = $1 ORDER BY variant_id",
+        [orderId],
+      );
+      for (const item of items.rows) {
+        await db.query("UPDATE variants SET stock = stock + $1 WHERE id = $2", [
+          item.quantity,
+          item.variant_id,
+        ]);
+      }
+    }
+
+    await db.query("COMMIT");
+    return Boolean(canMove);
+  } catch (error) {
+    await db.query("ROLLBACK");
+    throw error;
+  } finally {
+    db.release();
+  }
+}
+
 // The user ID is part of the question, so a customer can never open an order
 // that belongs to someone else, even by changing the number in the address bar.
 export async function getOrderForUser(id: number, userId: number) {

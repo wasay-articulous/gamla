@@ -18,6 +18,11 @@ export default async function AccountPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <h1 className="font-sign text-5xl leading-none text-board">Hello, {user.name}</h1>
       <p className="mt-2 text-lg break-words">Signed in as {user.email}</p>
+      {user.role === "admin" && (
+        <Link href="/admin" className="mt-4 inline-block bg-board px-5 py-3 text-lg font-bold text-wall hover:bg-ink">
+          Open the admin area
+        </Link>
+      )}
       <div className="mt-4">
         <ActionForm
           action={signOut}

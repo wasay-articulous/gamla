@@ -95,3 +95,10 @@ CREATE TABLE IF NOT EXISTS order_items (
 );
 
 CREATE INDEX IF NOT EXISTS order_items_order_id ON order_items (order_id);
+
+-- Photos uploaded in the admin area. Vercel cannot keep files that are added
+-- after a deploy, so they are stored here and served by src/app/images.
+CREATE TABLE IF NOT EXISTS images (
+  id   UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  data BYTEA NOT NULL
+);
