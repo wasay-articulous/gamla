@@ -73,6 +73,28 @@ body:has(.hero) .site-header {
   }
 }
 
+/* On a laptop the plant stands clear of the headline, in the middle of the empty
+   space to its right. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .hero {
+    /* The headline is 5.67 times as wide as its text size. The third size leaves
+       room for the plant (36svh wide) and about 4rem on each side of it. */
+    --headline: min(
+      24svh,
+      100svh - 20rem,
+      (100vw - max(2rem, 50vw - 38rem) - 36svh - 8rem) / 5.67,
+      11.75rem
+    );
+  }
+  .hero-plant {
+    height: min(90svh, 100svh - 6rem);
+    right: auto;
+    /* Halfway between the end of the headline and the right edge of the window. */
+    left: calc((1.75rem + 5.67 * var(--headline) + 50% + 50vw) / 2);
+    translate: -50%;
+  }
+}
+
 /* On phones the Add to cart bar covers the bottom, so the footer needs room. */
 @media (max-width: 767px) {
   body:has(.buy-bar) footer {
