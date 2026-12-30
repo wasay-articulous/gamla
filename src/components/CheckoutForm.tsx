@@ -153,9 +153,12 @@ function Form({ userId, userName, order, lines, cart }: FormProps) {
         </fieldset>
       </div>
 
-      <div className="rounded-2xl bg-tile p-6 sm:p-8 lg:self-start">
+      {/* On a laptop this starts beside the headline and stays on screen while the form
+          scrolls. It is never taller than the window: a long list of items scrolls inside
+          it, so the button is always in view. */}
+      <div className="rounded-2xl bg-tile p-6 sm:p-8 lg:sticky lg:top-10 lg:-mt-30 lg:flex lg:max-h-[calc(100vh-5rem)] lg:flex-col lg:self-start lg:p-6">
         <h2 className="text-2xl font-bold tracking-tight">Your order</h2>
-        <ul className="my-5 space-y-2 text-sm">
+        <ul className="my-5 space-y-2 text-sm lg:overflow-y-auto">
           {cart.items.map((item) => (
             <li key={item.variant_id} className="flex justify-between gap-4">
               <span>
