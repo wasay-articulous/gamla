@@ -7,3 +7,33 @@ CREATE TABLE IF NOT EXISTS categories (
   description TEXT NOT NULL,
   sort_order  INTEGER NOT NULL
 );
+
+-- light, watering and pet_safe are only filled in for plants.
+CREATE TABLE IF NOT EXISTS products (
+  id            SERIAL PRIMARY KEY,
+  category_id   INTEGER NOT NULL REFERENCES categories(id),
+  slug          TEXT NOT NULL UNIQUE,
+  name          TEXT NOT NULL,
+  also_known_as TEXT NOT NULL DEFAULT '',
+  summary       TEXT NOT NULL,
+  description   TEXT NOT NULL,
+  image         TEXT NOT NULL,
+  light         TEXT CHECK (light IN ('low', 'shade', 'sun')),
+  watering      TEXT CHECK (watering IN ('rarely', 'weekly', 'often')),
+  pet_safe      BOOLEAN,
+  is_hidden     BOOLEAN NOT NULL DEFAULT FALSE,
+  sort_order    INTEGER NOT NULL DEFAULT 0
+);
+
+-- One row for each size and colour. Price and stock are kept here.
+-- The CHECK on stock means the database itself refuses to go below zero.
+CREATE TABLE IF NOT EXISTS variants (
+  id         SERIAL PRIMARY KEY,
+  product_id INTEGER NOT NULL REFERENCES products(id),
+  size       TEXT NOT NULL,
+  colour     TEXT NOT NULL DEFAULT '',
+  price      INTEGER NOT NULL CHECK (price > 0),
+  stock      INTEGER NOT NULL CHECK (stock >= 0),
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (product_id, size, colour)
+);
