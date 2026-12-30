@@ -11,13 +11,21 @@ orders are delivered and no real payments are taken.
 - **Customer:** people in Karachi flats who want plants that suit their light, time and pets.
 - **Live link:** https://gamla-store.vercel.app
 
+## Features
+
+- 18 products in four categories. Plants come in three sizes, pots by size and colour, soil and care by pack size.
+- Stock and price are kept for each size and colour, and stock can never go below zero.
+- Search by name or other common name, with filters for light, watering and pet safety.
+- A plant tag on every plant showing light, watering and whether it is safe for pets.
+- **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil.
+
 ## Set up on your own computer
 
 You need Node.js 20.9 or newer and a free [Neon](https://neon.com) Postgres database.
 
 1. Install the packages: `npm install`
 2. Copy `.env.example` to `.env` and paste your Neon connection string after `DATABASE_URL=`
-3. Create the tables and categories: `npm run db:setup`
+3. Create the tables and add the products: `npm run db:setup`
 4. Start the site: `npm run dev`, then open http://localhost:3000
 
 Open `/api/health` to check that the site can reach the database.
@@ -31,6 +39,10 @@ Open `/api/health` to check that the site can reach the database.
 - Lalezar and Mukta fonts from Google Fonts
 
 The project started from the official `create-next-app` template.
+
+## Photos
+
+Every photo, its photographer and its licence is listed in [CREDITS.md](CREDITS.md).
 
 ## AI tools used
 
