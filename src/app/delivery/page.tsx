@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PolicyPage, { Section } from "@/components/PolicyPage";
+import { nurseryPotNote } from "@/lib/care";
 import { KARACHI_AREAS } from "@/lib/checkout";
 import { DELIVERY_FEE, FREE_DELIVERY_FROM, formatPrice } from "@/lib/money";
 
@@ -28,6 +29,9 @@ export default function DeliveryPage() {
           We pack orders from Monday to Saturday. Most arrive within three days. We do not send plants
           out in the middle of a very hot day, because they dry out on the bike.
         </p>
+      </Section>
+      <Section title="What your plant comes in">
+        <p>{nurseryPotNote}</p>
       </Section>
       <Section title="Getting it to your flat">
         <ul>

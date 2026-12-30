@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import CareIcons from "@/components/CareIcons";
 import ProductPicture from "@/components/ProductPicture";
 import VariantPicker from "@/components/VariantPicker";
-import { lightLevels, wateringLevels } from "@/lib/care";
+import { lightLevels, nurseryPotNote, wateringLevels } from "@/lib/care";
+import { isPlantCategory } from "@/lib/categories";
 import type { SearchParams } from "@/lib/filters";
 import { formatPrice } from "@/lib/money";
 import { getProduct } from "@/lib/products";
@@ -68,6 +69,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
             isFirst
           />
           {product.image_note && <p className="mt-3 text-sm text-soft">{product.image_note}</p>}
+          {isPlantCategory(product.category_slug) && (
+            <p className="mt-3 text-sm text-soft">{nurseryPotNote}</p>
+          )}
         </div>
 
         <div className="lg:py-6">
