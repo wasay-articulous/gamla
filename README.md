@@ -19,6 +19,8 @@ orders are delivered and no real payments are taken.
 - A plant tag on every plant showing light, watering and whether it is safe for pets.
 - Cart kept in the browser. It holds only item numbers and quantities, and the server supplies every price and total.
 - Accounts with hashed passwords and a sign-in cookie that scripts cannot read.
+- Checkout for Karachi addresses, with cash on delivery or a test payment that can succeed or fail. No card details are asked for.
+- Orders and stock are saved together in one database transaction, so two people cannot buy the last item and a double click makes one order.
 - **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil.
 
 ## Set up on your own computer

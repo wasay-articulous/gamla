@@ -59,3 +59,39 @@ CREATE TABLE IF NOT EXISTS sessions (
   user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   expires_at TIMESTAMPTZ NOT NULL
 );
+
+-- checkout_key is made by the browser once for each checkout. The UNIQUE rule
+-- means the same checkout can never be saved as two orders.
+CREATE TABLE IF NOT EXISTS orders (
+  id           INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 1001) PRIMARY KEY,
+  user_id      INTEGER NOT NULL REFERENCES users(id),
+  checkout_key UUID NOT NULL,
+  status       TEXT NOT NULL DEFAULT 'placed'
+               CHECK (status IN ('placed', 'shipped', 'delivered', 'cancelled')),
+  payment      TEXT NOT NULL CHECK (payment IN ('cod', 'paid_test')),
+  subtotal     INTEGER NOT NULL,
+  delivery     INTEGER NOT NULL,
+  total        INTEGER NOT NULL,
+  name         TEXT NOT NULL,
+  phone        TEXT NOT NULL,
+  area         TEXT NOT NULL,
+  address      TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, checkout_key)
+);
+
+-- Name and price are copied here, so an old order stays correct even if the
+-- product is renamed or its price changes later.
+CREATE TABLE IF NOT EXISTS order_items (
+  id              SERIAL PRIMARY KEY,
+  order_id        INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  variant_id      INTEGER NOT NULL REFERENCES variants(id),
+  product_name    TEXT NOT NULL,
+  size            TEXT NOT NULL,
+  colour          TEXT NOT NULL,
+  price           INTEGER NOT NULL,
+  quantity        INTEGER NOT NULL CHECK (quantity > 0),
+  from_suggestion BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE INDEX IF NOT EXISTS order_items_order_id ON order_items (order_id);

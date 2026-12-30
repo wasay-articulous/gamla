@@ -16,19 +16,19 @@ export default async function SiteHeader() {
   return (
     <header>
       <div className="bg-board text-paint">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link
             href="/"
-            className="painted-letters flex items-baseline gap-3 font-sign text-4xl leading-none [--letter-shade:#13231a]"
+            className="painted-letters flex items-baseline gap-3 font-sign text-3xl leading-none sm:text-4xl [--letter-shade:#13231a]"
           >
             Gamla <span lang="ur">گملا</span>
           </Link>
-          <div className="flex items-center gap-4 sm:order-last">
+          <div className="flex items-center gap-3 sm:order-last">
             <Link
               href={user ? "/account" : "/sign-in"}
               className="py-2 font-semibold hover:text-wall hover:underline"
             >
-              {user ? "My account" : "Sign in"}
+              {user ? "Account" : "Sign in"}
             </Link>
             <CartLink />
           </div>
