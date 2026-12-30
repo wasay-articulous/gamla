@@ -9,7 +9,7 @@ orders are delivered and no real payments are taken.
 
 - **Business model:** B2C. The store earns a margin on each plant, pot and soil product.
 - **Customer:** people in Karachi flats who want plants that suit their light, time and pets.
-- **Live link:** https://gamla-six.vercel.app
+- **Live link:** https://gamla-store.vercel.app
 
 ## Set up on your own computer
 
