@@ -164,6 +164,7 @@ export const products = [
     summary: "A glazed pot with a matching saucer. Holds moisture longer than bare clay.",
     description:
       "The glaze stops water escaping through the sides, so soil stays damp for longer. That suits plants you water about once a week. It has a drainage hole and a saucer to protect your floor. Small is 15 cm wide, medium 20 cm and large 28 cm.",
+    image_note: "Photo shows Cream",
     variants: pots(["Cream", "Blue"], [
       ["Small", 850, [12, 9]],
       ["Medium", 1450, [10, 6]],
@@ -179,6 +180,7 @@ export const products = [
     description:
       "Bare clay lets water pass through the sides, so roots get air and soil dries faster. That makes it the right pot for snake plants, ZZ plants and aloe vera. White marks on the outside are salts from the water and brush off. Small is 15 cm wide, medium 20 cm and large 28 cm.",
     image: "/products/terracotta-clay-pot.jpg",
+    image_note: "Photo shows Plain clay",
     variants: pots(["Plain clay", "White band"], [
       ["Small", 250, [30, 18]],
       ["Medium", 450, [24, 12]],
@@ -192,6 +194,7 @@ export const products = [
     summary: "A light pot with hangers, for trailing plants on a balcony or by a window.",
     description:
       "Hang it from a ceiling hook or balcony rail and let a money plant or spider plant spill over the side. It is made of plastic, so it stays light even after watering. Use a hook rated for at least 5 kg. Small is 15 cm wide and medium is 20 cm.",
+    image_note: "Photo shows Clay red",
     variants: pots(["Clay red", "White"], [
       ["Small", 550, [15, 11]],
       ["Medium", 950, [9, 7]],
@@ -204,6 +207,7 @@ export const products = [
     summary: "Fill the tank at the bottom and the plant drinks as it needs. Good for thirsty plants.",
     description:
       "A wick pulls water up from a tank under the soil, so the plant is never flooded and rarely dry. It helps with thirsty plants in summer and when you travel for a few days. Do not use it for succulents, which need to dry out. Small is 15 cm wide, medium 20 cm and large 28 cm.",
+    image_note: "Drawing shows White",
     variants: pots(["White", "Green"], [
       ["Small", 950, [10, 8]],
       ["Medium", 1650, [8, 5]],

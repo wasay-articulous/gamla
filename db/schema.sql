@@ -25,6 +25,10 @@ CREATE TABLE IF NOT EXISTS products (
   sort_order    INTEGER NOT NULL DEFAULT 0
 );
 
+-- A short line under the photo, such as "Photo shows Cream". Added after the
+-- first version, so ALTER TABLE adds it to databases that already exist.
+ALTER TABLE products ADD COLUMN IF NOT EXISTS image_note TEXT NOT NULL DEFAULT '';
+
 -- One row for each size and colour. Price and stock are kept here.
 -- The CHECK on stock means the database itself refuses to go below zero.
 CREATE TABLE IF NOT EXISTS variants (

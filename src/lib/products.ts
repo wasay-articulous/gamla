@@ -29,6 +29,7 @@ export type Product = {
   summary: string;
   description: string;
   image: string;
+  image_note: string;
   light: string | null;
   watering: string | null;
   pet_safe: boolean | null;
@@ -80,7 +81,7 @@ export async function getProducts(filters: Filters): Promise<ProductSummary[]> {
 // cache() lets the page and its <title> share one lookup during a request.
 export const getProduct = cache(async (slug: string): Promise<Product | null> => {
   const products = await pool.query<Omit<Product, "variants">>(
-    `SELECT p.id, p.slug, p.name, p.also_known_as, p.summary, p.description, p.image,
+    `SELECT p.id, p.slug, p.name, p.also_known_as, p.summary, p.description, p.image, p.image_note,
             p.light, p.watering, p.pet_safe,
             c.slug AS category_slug, c.name AS category_name
      FROM products p

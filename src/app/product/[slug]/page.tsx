@@ -53,6 +53,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
             sizes="(min-width: 1152px) 530px, (min-width: 768px) 50vw, 100vw"
             className="aspect-square w-full object-cover"
           />
+          {product.image_note && <p className="mt-2 text-sm">{product.image_note}</p>}
           <PlantTag light={product.light} watering={product.watering} petSafe={product.pet_safe} />
         </div>
 

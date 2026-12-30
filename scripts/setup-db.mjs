@@ -33,9 +33,9 @@ try {
     const added = await client.query(
       `INSERT INTO products
          (category_id, slug, name, also_known_as, summary, description,
-          image, light, watering, pet_safe, sort_order)
+          image, image_note, light, watering, pet_safe, sort_order)
        VALUES
-         ((SELECT id FROM categories WHERE slug = $1), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+         ((SELECT id FROM categories WHERE slug = $1), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
        ON CONFLICT (slug) DO NOTHING
        RETURNING id`,
       [
@@ -46,6 +46,7 @@ try {
         product.summary,
         product.description,
         product.image ?? `/products/${product.slug}.jpg`,
+        product.image_note ?? "",
         product.light ?? null,
         product.watering ?? null,
         product.pet_safe ?? null,
