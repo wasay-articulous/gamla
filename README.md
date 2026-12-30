@@ -17,6 +17,8 @@ orders are delivered and no real payments are taken.
 - Stock and price are kept for each size and colour, and stock can never go below zero.
 - Search by name or other common name, with filters for light, watering and pet safety.
 - A plant tag on every plant showing light, watering and whether it is safe for pets.
+- Cart kept in the browser. It holds only item numbers and quantities, and the server supplies every price and total.
+- Accounts with hashed passwords and a sign-in cookie that scripts cannot read.
 - **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil.
 
 ## Set up on your own computer
@@ -26,7 +28,8 @@ You need Node.js 20.9 or newer and a free [Neon](https://neon.com) Postgres data
 1. Install the packages: `npm install`
 2. Copy `.env.example` to `.env` and paste your Neon connection string after `DATABASE_URL=`
 3. Create the tables and add the products: `npm run db:setup`
-4. Start the site: `npm run dev`, then open http://localhost:3000
+4. Choose two test logins, add them to `.env`, and create them: `npm run db:users`
+5. Start the site: `npm run dev`, then open http://localhost:3000
 
 Open `/api/health` to check that the site can reach the database.
 
@@ -35,6 +38,7 @@ Open `/api/health` to check that the site can reach the database.
 - [Next.js](https://nextjs.org) and React: pages and server code
 - [Tailwind CSS](https://tailwindcss.com): styling
 - [pg](https://node-postgres.com): talks to the Postgres database
+- [bcryptjs](https://www.npmjs.com/package/bcryptjs): hashes passwords
 - [@vercel/functions](https://vercel.com/docs/functions): closes idle database connections on Vercel
 - Lalezar and Mukta fonts from Google Fonts
 

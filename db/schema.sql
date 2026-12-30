@@ -41,3 +41,21 @@ CREATE TABLE IF NOT EXISTS variants (
   sort_order INTEGER NOT NULL DEFAULT 0,
   UNIQUE (product_id, size, colour)
 );
+
+-- Passwords are never stored. password_hash is the bcrypt result, which cannot
+-- be turned back into the password.
+CREATE TABLE IF NOT EXISTS users (
+  id            SERIAL PRIMARY KEY,
+  name          TEXT NOT NULL,
+  email         TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role          TEXT NOT NULL DEFAULT 'customer' CHECK (role IN ('customer', 'admin')),
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- One row for each signed-in browser. Signing out deletes the row.
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TIMESTAMPTZ NOT NULL
+);

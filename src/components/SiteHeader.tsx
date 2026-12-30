@@ -1,5 +1,6 @@
 import Form from "next/form";
 import Link from "next/link";
+import { getUser } from "@/lib/auth";
 import CartLink from "./CartLink";
 
 const links = [
@@ -9,7 +10,9 @@ const links = [
   { href: "/category/soil-and-care", name: "Soil and care" },
 ];
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  const user = await getUser();
+
   return (
     <header>
       <div className="bg-board text-paint">
@@ -21,6 +24,12 @@ export default function SiteHeader() {
             Gamla <span lang="ur">گملا</span>
           </Link>
           <div className="flex items-center gap-4 sm:order-last">
+            <Link
+              href={user ? "/account" : "/sign-in"}
+              className="py-2 font-semibold hover:text-wall hover:underline"
+            >
+              {user ? "My account" : "Sign in"}
+            </Link>
             <CartLink />
           </div>
           {/* Sends the visitor to /shop?q=whatever-they-typed */}
