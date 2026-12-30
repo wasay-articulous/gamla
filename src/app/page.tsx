@@ -1,13 +1,19 @@
+import Link from "next/link";
 import CategoryBoard from "@/components/CategoryBoard";
 import KerbStripe from "@/components/KerbStripe";
 import PotRow from "@/components/PotRow";
+import ProductGrid from "@/components/ProductGrid";
 import { getCategories } from "@/lib/categories";
+import { getProducts } from "@/lib/products";
 
 // Read the database on every visit instead of once when the site is built.
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const categories = await getCategories();
+  const [categories, petSafePlants] = await Promise.all([
+    getCategories(),
+    getProducts({ petSafe: true }),
+  ]);
 
   return (
     <>
@@ -25,6 +31,12 @@ export default async function HomePage() {
               sells plants matched to your room, with the pot and soil to go
               with them.
             </p>
+            <Link
+              href="/shop"
+              className="mt-6 inline-block bg-board px-6 py-3 text-lg font-bold text-wall hover:bg-ink"
+            >
+              Shop everything
+            </Link>
           </div>
           <PotRow />
         </div>
@@ -33,12 +45,19 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <h2 className="font-sign text-4xl text-board sm:text-5xl">What we sell</h2>
-        <p className="mt-1 text-lg">The shop opens here soon. These are the four shelves.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {categories.map((category) => (
             <CategoryBoard key={category.slug} category={category} />
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16">
+        <h2 className="font-sign text-4xl text-board sm:text-5xl">Safe for cats and dogs</h2>
+        <p className="mt-1 mb-6 text-lg">
+          Plants that can live with a pet that chews. The tag on every plant tells you.
+        </p>
+        <ProductGrid products={petSafePlants} />
       </section>
 
       <section className="bg-enamel text-wall">

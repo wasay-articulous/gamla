@@ -5,6 +5,7 @@
   --color-board: #0b5a37;
   --color-paint: #ffc814;
   --color-geru: #b23a1e;
+  --color-geru-dark: #8f2712;
   --color-enamel: #174a94;
   --color-ink: #13231a;
   --color-wall: #ffffff;
@@ -28,6 +29,23 @@ body {
 /* Solid drop shade behind letters, as sign painters do it. */
 .painted-letters {
   text-shadow: 3px 3px 0 var(--letter-shade);
+}
+
+/* A nursery tag: pointed at the left end, with a hole for the string. */
+.plant-tag {
+  position: relative;
+  clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 1.25rem 100%, 0 50%);
+}
+
+.plant-tag::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  left: 0.9rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-wall);
 }
 
 :focus-visible {
