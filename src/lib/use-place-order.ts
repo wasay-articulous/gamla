@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { placeOrder } from "@/actions/checkout";
+import { toItem, track } from "./analytics";
 import { clearCart, readSuggested, usePricedCart } from "./cart";
 import type { CheckoutRequest } from "./checkout";
 import { callAction } from "./forms";
@@ -36,6 +37,13 @@ export function usePlaceOrder(userId: number) {
         return;
       }
       setIsDone(true);
+      // Sent here, at the one moment the order is saved. The order page sends nothing,
+      // so refreshing it cannot count the same order twice.
+      track(
+        "purchase",
+        cart.items.map((item) => toItem(item, item.quantity)),
+        { transaction_id: String(result.orderId), shipping: cart.delivery },
+      );
       clearCheckout(userId);
       clearCart(); // Only now, when the order is safely saved.
       router.push(`/orders/${result.orderId}?placed=1`);

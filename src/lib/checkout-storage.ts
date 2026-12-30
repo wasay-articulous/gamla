@@ -27,6 +27,14 @@ export function getCheckoutKey(lines: CartLine[]): string {
   return key;
 }
 
+// True the first time a checkout is opened in this tab, so it is counted once.
+export function isNewCheckout(lines: CartLine[]) {
+  const key = getCheckoutKey(lines);
+  if (sessionStorage.getItem("gamla-counted") === key) return false;
+  sessionStorage.setItem("gamla-counted", key);
+  return true;
+}
+
 export function clearCheckout(userId: number) {
   sessionStorage.removeItem(deliveryName(userId));
   localStorage.removeItem("gamla-checkout");

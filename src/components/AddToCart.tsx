@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { track, type TrackedItem } from "@/lib/analytics";
 import { addToCart, useCart } from "@/lib/cart";
 import { MAX_QUANTITY } from "@/lib/cart-lines";
 
 type Props = {
   variantId: number;
   stock: number;
+  item: TrackedItem; // What Google Analytics is told when it is added.
   // True when the button sits on a pot or soil suggestion.
   isSuggestion?: boolean;
 };
 
-export default function AddToCart({ variantId, stock, isSuggestion = false }: Props) {
+export default function AddToCart({ variantId, stock, item, isSuggestion = false }: Props) {
   const lines = useCart() ?? [];
   const [wasAdded, setWasAdded] = useState(false);
   const inCart = lines.find((line) => line.variantId === variantId)?.quantity ?? 0;
@@ -20,6 +22,7 @@ export default function AddToCart({ variantId, stock, isSuggestion = false }: Pr
 
   function handleClick() {
     addToCart(variantId, isSuggestion);
+    track("add_to_cart", [item]);
     setWasAdded(true);
   }
 

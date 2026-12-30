@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { toItem, track } from "@/lib/analytics";
 import { checkDelivery, KARACHI_AREAS } from "@/lib/checkout";
-import { readSavedDelivery, saveDelivery } from "@/lib/checkout-storage";
+import { isNewCheckout, readSavedDelivery, saveDelivery } from "@/lib/checkout-storage";
+import type { CartLine } from "@/lib/cart-lines";
 import type { PricedCart } from "@/lib/cart-prices";
 import { formatPrice } from "@/lib/money";
 import { FormErrors, useFormErrors } from "@/lib/use-form-errors";
@@ -30,18 +32,28 @@ export default function CheckoutForm({ userId, userName }: Props) {
       </p>
     );
   }
-  return <Form userId={userId} userName={userName} order={order} cart={order.cart} />;
+  return <Form userId={userId} userName={userName} order={order} lines={order.lines} cart={order.cart} />;
 }
 
-type FormProps = Props & { order: ReturnType<typeof usePlaceOrder>; cart: PricedCart };
+type FormProps = Props & {
+  order: ReturnType<typeof usePlaceOrder>;
+  lines: CartLine[];
+  cart: PricedCart;
+};
 
-function Form({ userId, userName, order, cart }: FormProps) {
+function Form({ userId, userName, order, lines, cart }: FormProps) {
   const router = useRouter();
   const { error, setError, isBusy, place } = order;
   const { errors, formProps, checkAll } = useFormErrors(checkDelivery);
   // Filled in already if they come back here from the test payment page.
   const [saved] = useState(() => readSavedDelivery(userId));
   const [payment, setPayment] = useState<"cod" | "paid_test">("cod");
+
+  // Counted once for each checkout, not again after a refresh or a failed payment.
+  useEffect(() => {
+    if (!isNewCheckout(lines)) return;
+    track("begin_checkout", cart.items.map((item) => toItem(item, item.quantity)));
+  }, [lines, cart]);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

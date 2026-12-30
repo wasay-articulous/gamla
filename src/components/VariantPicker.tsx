@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { toItem, track } from "@/lib/analytics";
 import { DELIVERY_FEE, FREE_DELIVERY_FROM, formatPrice, stockMessage } from "@/lib/money";
 import type { Variant } from "@/lib/products";
 import type { Suggestion } from "@/lib/suggestions";
@@ -9,6 +10,7 @@ import AddToCart from "./AddToCart";
 import ProductPicture from "./ProductPicture";
 
 type Props = {
+  slug: string;
   productName: string;
   variants: Variant[];
   startWith: Variant;
@@ -46,8 +48,12 @@ function Choices(props: {
   );
 }
 
-export default function VariantPicker({ productName, variants, startWith, suggestions }: Props) {
+export default function VariantPicker({ slug, productName, variants, startWith, suggestions }: Props) {
   const [selected, setSelected] = useState(startWith);
+
+  // Counted once when the page opens, not again for every size they press.
+  const [opened] = useState({ ...startWith, slug, name: productName });
+  useEffect(() => track("view_item", [toItem(opened)]), [opened]);
 
   // A Set removes repeats, because each size appears once per colour.
   const sizes = [...new Set(variants.map((variant) => variant.size))];
@@ -92,7 +98,12 @@ export default function VariantPicker({ productName, variants, startWith, sugges
         <p className="font-bold md:hidden">{formatPrice(selected.price)}</p>
         <div className="flex-1">
           {/* The key starts a fresh button, without the old message, for each size. */}
-          <AddToCart key={selected.id} variantId={selected.id} stock={selected.stock} />
+          <AddToCart
+            key={selected.id}
+            variantId={selected.id}
+            stock={selected.stock}
+            item={toItem({ ...selected, slug, name: productName })}
+          />
         </div>
       </div>
       <p className="mt-4 text-sm text-soft">
@@ -123,7 +134,12 @@ export default function VariantPicker({ productName, variants, startWith, sugges
                   <span className="mt-2 block">{item.reason}</span>
                 </Link>
                 <div className="mt-auto pt-3">
-                  <AddToCart variantId={item.variant_id} stock={item.stock} isSuggestion />
+                  <AddToCart
+                    variantId={item.variant_id}
+                    stock={item.stock}
+                    item={toItem(item)}
+                    isSuggestion
+                  />
                 </div>
               </li>
             ))}

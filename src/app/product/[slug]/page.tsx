@@ -93,6 +93,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
 
           <VariantPicker
             key={startWith.id}
+            slug={product.slug}
             productName={product.name}
             variants={product.variants}
             startWith={startWith}
