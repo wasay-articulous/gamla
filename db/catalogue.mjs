@@ -178,6 +178,7 @@ export const products = [
     summary: "The classic clay gamla. Soil dries quickly, which suits plants that hate wet roots.",
     description:
       "Bare clay lets water pass through the sides, so roots get air and soil dries faster. That makes it the right pot for snake plants, ZZ plants and aloe vera. White marks on the outside are salts from the water and brush off. Small is 15 cm wide, medium 20 cm and large 28 cm.",
+    image: "/products/terracotta-clay-pot.jpg",
     variants: pots(["Plain clay", "White band"], [
       ["Small", 250, [30, 18]],
       ["Medium", 450, [24, 12]],
@@ -203,7 +204,6 @@ export const products = [
     summary: "Fill the tank at the bottom and the plant drinks as it needs. Good for thirsty plants.",
     description:
       "A wick pulls water up from a tank under the soil, so the plant is never flooded and rarely dry. It helps with thirsty plants in summer and when you travel for a few days. Do not use it for succulents, which need to dry out. Small is 15 cm wide, medium 20 cm and large 28 cm.",
-    image: "/products/self-watering-pot-placeholder.jpg",
     variants: pots(["White", "Green"], [
       ["Small", 950, [10, 8]],
       ["Medium", 1650, [8, 5]],

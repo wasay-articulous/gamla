@@ -16,7 +16,7 @@ to 1000 by 1000 pixels and saved again as a JPEG. Nothing else was changed.
 | `spider-plant.jpg` | zebedeugalinha | [iNaturalist](https://www.inaturalist.org/photos/586015907) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aloe-vera.jpg` | Nico Hernandez | [iNaturalist](https://www.inaturalist.org/photos/427728220) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `ceramic-pot.jpg` | Dave Salter | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/burros-tail-in-yellow-ceramic-planter) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
-| `terracotta-pot.jpg` | Samantha Hurley | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/small-plant-sprouts-in-a-terracotta-pot) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
+| `terracotta-clay-pot.jpg` | Matthew Henry | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/single-sprout-in-a-pot) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
 | `hanging-pot.jpg` | Ian S | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_hanging_basket_at_the_Golden_Jubilee,_Yarn_-_geograph.org.uk_-_3534348.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 | `indoor-potting-mix.jpg` | Neslihan Gunaydin | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trowel.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `succulent-mix.jpg` | Amanda Kirsh | [Burst by Shopify](https://www.shopify.com/stock-photos/photos/plant-potting-tools-and-soil-on-a-light-background) | [Burst Some Rights Reserved](https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved) |
@@ -26,13 +26,10 @@ to 1000 by 1000 pixels and saved again as a JPEG. Nothing else was changed.
 `hanging-pot.jpg` is an adapted version of a CC BY-SA photo, so our cropped
 version is shared under the same CC BY-SA 2.0 licence.
 
-## Placeholder
-
-`self-watering-pot-placeholder.jpg` is a drawing made for this project. No
-freely licensed photo of a self-watering pot was found. It should be replaced
-with a real photo.
-
 ## Drawings and fonts
+
+`self-watering-pot.jpg` is a drawing made for this project. It shows how the pot
+works: water in the tank, soil above it and a wick between them.
 
 The plant row, the kerb stripe, the plant tag icons and the site icon were drawn
 for this project. The fonts are Lalezar and Mukta from Google Fonts, both under
