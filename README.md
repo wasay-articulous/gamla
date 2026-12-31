@@ -69,7 +69,6 @@ The project started from the official `create-next-app` template.
 Every photo, its photographer and its licence is listed in [CREDITS.md](CREDITS.md).
 The backgrounds were removed so that every product sits on the same plain tile.
 
-## AI tools used
+## AI use
 
-Claude Code (Anthropic) was used to write and test code for this project, and to
-remove the backgrounds from the product photos.
+AI was used for brainstorming and development.
