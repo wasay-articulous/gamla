@@ -95,7 +95,7 @@ body:has(.hero) .site-header {
   }
 }
 
-/* On phones the Add to cart bar covers the bottom, so the footer needs room. */
+/* On phones the Add to cart or Check out bar covers the bottom, so the footer needs room. */
 @media (max-width: 767px) {
   body:has(.buy-bar) footer {
     padding-bottom: 6rem;

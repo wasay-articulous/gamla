@@ -1,6 +1,8 @@
+import type { PricedItem } from "./cart-prices";
 import { pool } from "./db";
 
 export type Suggestion = {
+  kind: "pot" | "soil";
   variant_id: number;
   slug: string;
   name: string;
@@ -48,7 +50,7 @@ export async function getSuggestions(watering: string): Promise<Record<string, S
   if (!rule) return {};
 
   // Rule 3: only suggest things that are in stock right now.
-  const result = await pool.query<Omit<Suggestion, "reason">>(
+  const result = await pool.query<Omit<Suggestion, "kind" | "reason">>(
     `SELECT v.id AS variant_id, p.slug, p.name, p.image, v.size, v.colour, v.price, v.stock
      FROM variants v
      JOIN products p ON p.id = v.product_id
@@ -63,8 +65,34 @@ export async function getSuggestions(watering: string): Promise<Record<string, S
     const soil = result.rows.find((row) => row.slug === rule.soil && row.size === bag);
 
     suggestions[size] = [];
-    if (pot) suggestions[size].push({ ...pot, reason: rule.potReason });
-    if (soil) suggestions[size].push({ ...soil, reason: rule.soilReason });
+    if (pot) suggestions[size].push({ ...pot, kind: "pot", reason: rule.potReason });
+    if (soil) suggestions[size].push({ ...soil, kind: "soil", reason: rule.soilReason });
   }
   return suggestions;
+}
+
+export type CartSuggestion = Suggestion & { plant: string };
+
+// For the cart: a pot if there is a plant but no pot, and a soil if there is a plant but
+// no soil. With several plants, the first one that has a match in stock decides.
+export async function getCartSuggestions(items: PricedItem[]): Promise<CartSuggestion[]> {
+  const soils = Object.values(rules).map((rule) => rule.soil);
+  const missing = new Set(["pot", "soil"]);
+  for (const item of items) {
+    if (item.category_slug === "pots") missing.delete("pot");
+    if (soils.includes(item.slug)) missing.delete("soil"); // Plant food is not a soil.
+  }
+
+  const found: CartSuggestion[] = [];
+  for (const plant of items) {
+    if (!plant.watering || missing.size === 0) continue;
+    const matches = (await getSuggestions(plant.watering))[plant.size] ?? [];
+    for (const match of matches) {
+      // delete() returns true only if this kind was still missing.
+      if (missing.delete(match.kind)) {
+        found.push({ ...match, plant: `${plant.size} ${plant.name}`.toLowerCase() });
+      }
+    }
+  }
+  return found;
 }

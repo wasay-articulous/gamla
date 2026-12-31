@@ -29,7 +29,7 @@ orders are delivered and no real payments are taken.
 - Delivery, returns and privacy pages, including what to do when a plant arrives damaged and how to ask for your data to be deleted.
 - **SEO:** a unique title and description for every page, `/sitemap.xml`, and product data (JSON-LD) with prices in PKR and stock for every size.
 - **Google Analytics 4:** `view_item`, `add_to_cart`, `begin_checkout` and `purchase`. A purchase is sent once per order. Names, emails, phone numbers and addresses are never sent, and only the live site sends anything.
-- **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil. Orders remember which items came from a suggestion, and the admin sees what share of orders included one.
+- **Growth feature:** every plant page suggests a pot that fits the chosen size and the right soil. The cart suggests them again while one is missing. Orders remember which items came from a suggestion, and the admin sees what share of orders included one.
 
 ## Set up on your own computer
 

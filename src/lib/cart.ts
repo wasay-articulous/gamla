@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { MAX_QUANTITY, parseCartLines, type CartLine } from "./cart-lines";
 import type { PricedCart } from "./cart-prices";
+import type { CartSuggestion } from "./suggestions";
+
+// What /api/cart answers.
+type CartReply = PricedCart & { suggestions: CartSuggestion[] };
 
 // localStorage keeps text in this browser, so the cart survives a refresh.
 const CART_KEY = "gamla-cart";
@@ -82,7 +86,7 @@ export function useCart(): CartLine[] | null {
 // Asks the server for the current names, prices, stock and totals.
 export function usePricedCart() {
   const lines = useCart();
-  const [priced, setPriced] = useState<{ lines: CartLine[]; cart: PricedCart } | null>(null);
+  const [priced, setPriced] = useState<{ lines: CartLine[]; cart: CartReply } | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -94,7 +98,7 @@ export function usePricedCart() {
       signal: request.signal,
     })
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-      .then((cart: PricedCart) => {
+      .then((cart: CartReply) => {
         setPriced({ lines, cart });
         setFailed(false);
       })

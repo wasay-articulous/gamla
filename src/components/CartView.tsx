@@ -4,6 +4,7 @@ import Link from "next/link";
 import { setQuantity, usePricedCart } from "@/lib/cart";
 import { MAX_QUANTITY } from "@/lib/cart-lines";
 import { FREE_DELIVERY_FROM, formatPrice, stockMessage } from "@/lib/money";
+import CartSuggestions from "./CartSuggestions";
 import ProductPicture from "./ProductPicture";
 import Totals from "./Totals";
 
@@ -34,6 +35,10 @@ export default function CartView() {
     : lines.filter((line) => !cart.items.some((item) => item.variant_id === line.variantId));
   const hasTooMany = cart.items.some((item) => item.quantity > item.stock);
   const canCheckOut = !isUpdating && !hasTooMany && notSold.length === 0;
+  // A suggestion disappears as soon as it is added, without waiting for the server.
+  const suggestions = cart.suggestions.filter(
+    (item) => !lines.some((line) => line.variantId === item.variant_id),
+  );
 
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_24rem] lg:gap-20">
@@ -112,6 +117,7 @@ export default function CartView() {
             );
           })}
         </ul>
+        <CartSuggestions suggestions={suggestions} />
       </div>
 
       <div className="rounded-2xl bg-tile p-6 sm:p-8 lg:self-start">
@@ -123,13 +129,22 @@ export default function CartView() {
             </p>
           )}
         </div>
-        {canCheckOut ? (
-          <Link href="/checkout" className="button mt-6 w-full">
-            Check out
-          </Link>
-        ) : (
-          <p className="mt-6 rounded-full bg-soft px-8 py-4 text-center font-semibold text-wall">Check out</p>
-        )}
+        {/* On phones this is a bar fixed to the bottom of the screen, as on the product page. */}
+        <div className="buy-bar mt-6 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:mt-0 max-md:flex max-md:items-center max-md:gap-5 max-md:border-t max-md:border-ink/10 max-md:bg-paper max-md:px-5 max-md:py-3">
+          <p className="text-sm text-soft md:hidden">
+            Total
+            <span className="block text-base font-bold text-ink">{formatPrice(cart.total)}</span>
+          </p>
+          {canCheckOut ? (
+            <Link href="/checkout" className="button w-full flex-1">
+              Check out
+            </Link>
+          ) : (
+            <p className="flex-1 rounded-full bg-soft px-8 py-4 text-center font-semibold text-wall">
+              Check out
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
